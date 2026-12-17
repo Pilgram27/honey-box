@@ -1,0 +1,586 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Honey Box — Honeybee Biology 1.7</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f0df;color:#302e21;font:16px system-ui}main{max-width:850px;margin:auto;padding:16px}header{background:#263e32;color:#fff4d5;padding:24px;border-radius:20px}h1{margin:0;font: bold 36px Georgia}h2{font-size:19px}small{color:#777}header small{color:#dfd9b8}.panel{background:#fffdf6;border:1px solid #e0d8c2;border-radius:16px;padding:16px;margin:12px 0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#f4efdf;padding:12px;border-radius:12px}.stat b{display:block;font-size:24px}button{font:inherit;border:0;border-radius:10px;padding:12px;background:#e7b74d;color:#292514;cursor:pointer;margin:4px}button:disabled{opacity:.4}button.secondary{background:#e4e9db}.frames{display:flex;gap:5px;justify-content:center;background:#b87c3d;padding:12px;border:7px solid #855327;border-radius:8px}.frames button{flex:1;min-width:0;padding:0;height:95px;margin:0;background:linear-gradient(90deg,#b77d32,#f1c77c,#b77d32);border:2px solid #805522;font-size:12px}.frames button.active{outline:3px solid #315b42}canvas{width:100%;height:auto;background:#f8e5af;border-radius:8px}.legend{font-size:13px;line-height:1.8}#log{max-height:180px;overflow:auto;font-size:14px}#log p{border-bottom:1px solid #eee;padding-bottom:8px}a{color:#315b42}nav.beta{position:sticky;top:0;z-index:10;display:flex;overflow:auto;gap:5px;background:#263e32;padding:7px;border-radius:12px;margin:10px 0}nav.beta a{color:white;white-space:nowrap;padding:10px;text-decoration:none;font-size:14px}section{scroll-margin-top:70px}input,select,textarea{max-width:100%;font:inherit;padding:8px;border:1px solid #bcb49e;border-radius:8px}button:focus-visible,a:focus-visible{outline:3px solid #327d58}#lesson9 button{display:block;text-align:left;width:100%;margin:6px 0}#scene3{box-shadow:0 5px 18px #40351e33} @media(max-width:500px){main{padding:9px}header{padding:18px}h1{font-size:29px}.panel{padding:12px}.frames{gap:2px;padding:5px}.frames button{font-size:10px}button{min-height:44px}} nav.beta a{flex:1;text-align:center;white-space:normal;min-width:75px}nav.beta{flex-wrap:wrap;gap:0}section{scroll-margin-top:125px}.immersive12{position:fixed;inset:0;z-index:100;background:#fffdf6;overflow:auto;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}.immersive12 #proStage{height:55dvh}.lock12{overflow:hidden}#proTools label{display:flex;align-items:center;gap:4px;flex-wrap:wrap}#proTools button{min-height:44px} [hidden]{display:none!important}</style><main><header><small>FIELD SCHOOL • NORTH CAROLINA PIEDMONT</small><h1>⬡ The Honey Box</h1><p>Live Hive Sync · Version 1.7 — Honeybee Biology</p><div id="date"></div><div id="apiary"></div></header><nav class="beta" aria-label="Main navigation"><a href="#smart8">Today</a><a href="#living16">Living comb</a><a href="#compare17">Compare</a><a href="#photos17">Photo quiz</a><a href="#livePanel">Apiary & forage</a><a href="#living9">Living hive</a><a href="#scenePanel9">Read comb</a><a href="#proStage">3D view</a><a href="#school9">Lessons</a><a href="#backup9">Backup</a></nav><style>
+#living16{background:#102f2b;color:#fffae9;padding:clamp(13px,3vw,26px);border-radius:22px;margin:14px 0}
+#living16 h2{font:normal 34px Georgia;margin:5px 0 12px}
+#living16 small{color:#ffda86;font:600 11px system-ui;letter-spacing:2px}
+#living16 p{line-height:1.45;font-size:15px;margin:9px 0}
+#living16 .row16{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+#living16 button{margin:0;min-height:44px;padding:9px;font-size:14px;background:#29504a;color:white}
+#living16 button[aria-pressed=true],#living16 #play16{background:#ffcf69;color:#312511;font-weight:650}
+#living16 canvas{display:block;touch-action:manipulation;width:100%;border-radius:15px;background:#33190b;cursor:crosshair}
+#view16{position:relative;margin:12px auto;max-width:550px}
+#living16 #name16{font:26px Georgia;color:#ffda86}
+#living16 input{width:100%;accent-color:#ffce6c;min-height:40px;margin:0;padding:0}
+#living16 #steps16 button{flex:1;font-size:13px;padding:6px}
+#living16 a{color:#ffdc90}
+#living16 .legend16{font-size:12px;color:#c2dccc}
+#living16 .box16{border-top:1px solid #456158;margin-top:12px;padding-top:12px}
+</style>
+<section id="living16">
+<small>FIELD SCHOOL &nbsp; / &nbsp; 02</small>
+<h2>The Living Comb</h2><p class="legend16">Explore a worker cell below or <a href="#compare17">compare all three castes</a>.</p>
+<div class="row16" id="paths16"><button>Worker</button><button>Nectar</button><button>Pollen</button><button id="zoom16">Magnify</button></div>
+<p>Tap a cell to follow it. Drag the timeline or play its story.</p>
+<div id="view16"><canvas width="960" height="780" id="wax16" aria-label="Training comb with a highlighted cell. Use Worker, Nectar or Pollen to select a cell without tapping."></canvas></div>
+<div class="row16"><strong id="name16"></strong><span id="time16"></span></div>
+<input type="range" min="1" max="21" value="5" step="1" id="scrub16" aria-label="Development timeline">
+<div class="row16" id="steps16"></div>
+<p id="explain16"></p>
+<div class="row16"><button id="play16">Play from egg</button><button id="cut16">See inside</button><button id="reset16">Reset</button></div>
+<div class="box16 legend16">Illustrated teaching sequence • Typical worker timing varies. Food storage has no fixed 21-day schedule. This lesson leaves your hive records and simulation clock unchanged. <a href="https://extension.psu.edu/an-introduction-to-queen-honey-bee-development" target="_blank" rel="noopener">More on bee development</a></div>
+<div class="box16" id="compare17">
+<small>FIELD SCHOOL &nbsp; / &nbsp; 03</small>
+<h2>One day, three castes</h2>
+<p>Compare bees from eggs laid on the same day. These cutaways show development at a common scale. Actual queen cells hang downward.</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center">
+<div><b>Queen</b><canvas id="face0" width="320" height="360" style="aspect-ratio:8/9;background:#442311;margin:7px 0"></canvas><strong id="stage0"></strong><div class="legend16">~16 days</div></div>
+<div><b>Worker</b><canvas id="face1" width="320" height="360" style="aspect-ratio:8/9;background:#442311;margin:7px 0"></canvas><strong id="stage1"></strong><div class="legend16">~21 days</div></div>
+<div><b>Drone</b><canvas id="face2" width="320" height="360" style="aspect-ratio:8/9;background:#442311;margin:7px 0"></canvas><strong id="stage2"></strong><div class="legend16">~24 days</div></div>
+</div><input type="range" id="clock17" min="1" max="24" value="16" aria-label="Shared development day"><div class="row16"><b id="compareDay"></b><button id="run17">Play</button></div><p id="why17"></p>
+<p class="legend16">Approximate, rounded teaching stages. Weather, nutrition and colony conditions can affect timing. <a target="_blank" rel="noopener" href="https://canr.udel.edu/maarec/honey-bee-biology/the-colony-and-its-organization/">Mid-Atlantic Apiculture Research and Extension Consortium</a> · <a target="_blank" rel="noopener" href="https://offices.ext.vt.edu/content/dam/carroll_ext_vt_edu/fell_class1_hb_biology_basics.pdf#page=8">Virginia Tech timeline</a></p></div>
+<div class="box16" id="photos17"><small>FIELD SCHOOL &nbsp; / &nbsp; 04</small>
+<h2>What am I looking at?</h2>
+<p>Study the photo and choose what you see. Each photo opens online and may use up to 12 MB. No hive data is sent.</p>
+<div class="row16"><button id="match17">Compare this stage</button><button id="quiz17">Start photo quiz</button></div>
+<div id="photoArea17" hidden>
+<p id="question17"></p><img id="image17" alt="Honey bee field specimen" referrerpolicy="no-referrer" style="width:100%;max-height:54vh;object-fit:contain;background:#10201d;border-radius:12px">
+<div id="load17" role="status"></div><div class="row16" id="choices17"></div>
+<p role="status" id="reply17"></p><button id="next17" hidden>Next photo</button>
+<p class="legend16"><a id="source17" target="_blank" rel="noreferrer">Original on Wikimedia Commons</a> · <span id="author17"></span> · <a id="lic17" target="_blank" rel="noreferrer"></a></p>
+</div></div>
+</section>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),canvas=el('wax16');let g=canvas.getContext('2d');const pi=Math.PI,ring=2*pi
+const all=[],palette=['#edb22e','#e78a29','#c45717','#977021','#884225','#f3ce59']
+let seed=63
+function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+for(let j=-1;j<=11;j++)for(let i=-1;i<13;i++){
+ let x=480+83.14*(i-5+.5*(j%2)),y=390+72*(j-5),r=Math.hypot((x-465)/361,(y-470)/308)+rnd()*.16
+ let type=y<130+Math.abs(460-x)*.27?'nectar':r>1.03?'pollen':'worker'
+ let value=type==='nectar'?(y<110?4:1+Math.floor(3*rnd())):type==='pollen'?1+Math.floor(rnd()*3):r<.65?1+Math.floor(8*rnd()):9+Math.floor(rnd()*12)
+ all.push({x,y,type,value,seed:seed,shade:Math.floor(rnd()*6)})
+}
+let first=all.find(o=>o.x===480&&o.y===462),point=first,value=5,inside=false,zoom=false,timer=0,phase=0
+const arc=(x,y,r,a,b,color,w)=>{g.strokeStyle=color;g.lineCap='round';g.lineWidth=w;g.beginPath();g.arc(x,y,r,a,b);g.stroke()}
+function ellipse(x,y,w,h,color,a=0){g.fillStyle=color;g.beginPath();g.ellipse(x,y,w,h,a,0,ring);g.fill()}
+function grad(x,y,r,...cols){let v=g.createRadialGradient(x,y,1,0,0,r);cols.forEach((c,i)=>v.addColorStop(i/(cols.length-1),c));return v}
+function hex(r,shake=0){g.beginPath();for(let k=0;k<6;k++){let a=k*pi/3,l=r+shake*(rnd()-.5);g.lineTo(l*Math.sin(a),l*Math.cos(a))}g.closePath()}
+let caste17='Worker'
+function tube17(points,w,color){
+ g.beginPath();for(let i=0;i<points.length;i+=2)g.lineTo(points[i],points[i+1])
+ g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.strokeStyle=color;g.stroke()
+}
+function pearl(x,y,w,h,c1,c2,tilt=0){
+ g.save();g.translate(x,y);g.rotate(tilt);g.scale(w,h)
+ let v=g.createRadialGradient(-.26,-.37,0,0,0,1.04);v.addColorStop(0,c1);v.addColorStop(.55,c1);v.addColorStop(1,c2);ellipse(0,0,1,1,v);g.restore()
+}
+function grub(n){
+ let r=5+2.57*(n-4),sw=.37+r*.4,stretch=n>=9
+ let food=grad(-4,-6,27,'#fdf3bbdd','#ffe4a858','#d5943033')
+ ellipse(0,0,26,23,food)
+ for(let i=0;i<5;i++)ellipse(-15+i*7,-15+3*Math.sin(i),1.6,.6,'#fffee5cb',-.45)
+ for(let i=0;i<14;i++){
+ let u=i/13,a=.41+u*(3.85+(n-4)*.24),w=sw*(.58+.45*Math.sin(.2+u*2.72))
+ let x=stretch?Math.sin(u*4)*3:r*Math.cos(a),y=stretch?22-45*u:r*Math.sin(a)
+ let angle=stretch?0:a
+ pearl(x,y,w*1.19,w*.97,'#fffce5ef','#c7ab7d',angle)
+ ellipse(x-w*.45,y-w*.42,w*.25,w*.09,'#ffffffb5',-.42)
+ if(i>1&&i<12)ellipse(x+Math.cos(angle)*w*.73,y+Math.sin(angle)*w*.73,.31,.32,'#b08d5d')
+ }
+}
+function adult(t,pupa=false,n=21){
+ let queen=caste17==='Queen',drone=caste17==='Drone',u=pupa?Math.min(1,(n-11)/9):1
+ const eye=u<.18?'#eedebe':u<.39?'#d69595':u<.67?'#834166':u<.85?'#482435':'#160f0b',
+ shade=u<.43?'#d8c7aa':u<.68?'#b0936c':u<.9?'#795137':'#382417',
+ light=u<.54?'#fffae5':u<.75?'#f6dfaa':u<.9?'#d5a767':'#b6793c'
+ g.save();g.scale(t*(queen?.89:1),t*(queen?.89:1))
+ let len=queen?4.6:3.35
+ for(let j=0;j<7;j++){
+ let w=(drone?12:10.5)*[1,1.05,1.04,.98,.86,.66,.41][j]
+ pearl(0,5+len*j,w,len+1,light,shade)
+ if(u>.6)arc(0,4+len*j,w,.6,2.54,'#2e180a44',.5)
+ }
+ pearl(0,-5,10.4,11,light,shade)
+ for(let s of [-1,1]){
+ for(let j=0;j<3;j++){
+ let reach=pupa?12+j*1.7:17+j*2
+ let path=[s*5,-9+4*j,s*reach,-12+6*j,s*(pupa?8+j*3:21),pupa?10+j*6:-17+j*17+Math.sin(phase*18+j)*2]
+ tube17(path,2.4,shade);tube17(path,1.25,light)}
+ pearl(s*8,4,pupa?3.3:5,pupa?10:15,'#fffbe6a0','#ab988383',-s*(pupa?.14:.35))
+ tube17([s*6,-6,s*10,4,s*11,12],.36,shade)
+ }
+ pearl(0,-19,10,8.5,u<.75?light:'#6a4327',shade)
+ for(let s of [-1,1]){
+ pearl(s*(drone?4.6:7),-19,drone?5.3:3.6,6.4,eye,shade,s*.22)
+ ellipse(s*6-1,-22,.85,1.22,'#fff9e488')
+ tube17([s*2,-22,s*5,-26,s*(pupa?9:15),pupa?-16:-31],1.15,shade)
+ tube17([s*1,-25,s*3,-28,s*1,-29],1,shade)}
+ if(!pupa)for(let i=0;i<95;i++){let a=i*2.4,r=Math.sqrt(i/95)*10;tube17([r*Math.cos(a),r*Math.sin(a)-6,(r+2)*Math.cos(a),(r+2)*Math.sin(a)-6],.45,i%2?'#f9d68c':'#764016')}
+ g.restore()
+}
+function paint(o,n,selected,reveal=false){
+ seed=o.seed;let store=o.type==='nectar',pollen=o.type==='pollen',capped=store?n===4:!pollen&&n>=9,cut=reveal||selected&&inside&&n!==21
+ hex(48.6);g.fillStyle=grad(-9,-13,48,'#583211','#391c0c','#572608','#d38832');g.fill()
+ g.strokeStyle='#fac774';g.lineWidth=3.2;g.stroke()
+ g.save();hex(44);g.clip()
+ for(let j=0;j<6;j++){g.rotate(pi/3);g.fillStyle=j<3?'#ffbc542a':'#24090052';g.beginPath();g.moveTo(0,-46);g.lineTo(40,-23);g.lineTo(21,-10);g.lineTo(0,-25);g.fill()}
+ g.restore()
+ if(pollen){
+ for(let i=0;i<n*125;i++){let a=rnd()*ring,r=Math.sqrt(rnd())*(18+5*n);ellipse(Math.cos(a)*r,Math.sin(a)*r,3+rnd()*3,4,palette[(o.shade+(rnd()<.24?1:0))%6])}
+ }else if(store){
+ let r=15+5*n;ellipse(0,0,r,r,grad(-8,-9,r,'#ffdc5d','#d78511','#6c3107'));arc(0,0,r*.79,3.5,4.6,'#fff7be',2);ellipse(7,-r*.7,3,1.8,'white')
+ }else if(n<=3){
+ pearl(0,0,2.1,4+3*n,'#ffffec','#d1b982',.06+(n-1)*.54)
+ }else if(n<=10){grub(n)
+ }else if(n<21)adult(1,true,n)
+ if(capped&&!cut){
+ g.save();hex(45,3);g.clip()
+ if(n===21){let size=4+34*Math.min(1,phase*1.52)
+ for(let i=30;i>=0;i--){let a=i*ring/30,r=size*(.88+.16*rnd());if(i===30)g.moveTo(r,0);else g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}
+ g.closePath()}
+ g.fillStyle=store?grad(-12,-10,50,'#fff3c8','#e9c787','#b3783a'):grad(-10,-15,48,'#e5ae6d','#c28645','#935424')
+ g.fill('evenodd');g.clip('evenodd')
+ for(let i=0;i<360;i++)ellipse(84*rnd()-42,86*rnd()-43,rnd()*2,rnd()*1.5,i%2?'#ffefba45':'#58230440')
+ g.restore()
+ }
+ if(n===21&&!cut){g.save()
+if(phase<.53){let size=4+phase*38;
+for(let j=0;j<12;j++){let a=j*2.4;ellipse(Math.cos(a)*(size+7),Math.sin(a)*(size+7),1.4,.85,'#f4cc8a',a)}
+for(let sign of [-1,1])tube17([sign*2,-size*.55,sign*(2+2*Math.sin(phase*70)),-size-5],1.6,'#100b07')
+ellipse(0,0,size,size*.87,'#302013');for(let sign of [-1,1]){ellipse(sign*size*.71,-2,size*.29,size*.47,'#100f0e');arc(sign*size*.36,-size*.5,5+phase*10,sign>0?3.2:4.3,sign>0?4.6:6.3,'#29170c',1.6)}}
+else{let rise=(phase-.53)/.47;g.translate(0,13-17*rise);adult(.82+rise*.22)}
+g.restore()}
+ if(selected){hex(47);g.strokeStyle='#182d27';g.lineWidth=8;g.stroke();g.lineWidth=4;g.strokeStyle='#73ffe4';g.stroke()}
+}
+const base=document.createElement('canvas');base.width=960;base.height=780
+function draw(){
+ g.setTransform(1,0,0,1,0,0);g.fillStyle='#47260e';g.fillRect(0,0,960,780)
+ if(zoom){g.translate(480,390);g.scale(6.6,6.6)}
+ else g.drawImage(base,0,0)
+ if(!zoom)g.translate(point.x,point.y)
+ paint(point,value,true)
+}
+for(let o of all){g.save();g.translate(o.x,o.y);paint(o,o.value,false);g.restore()}
+base.getContext('2d').drawImage(canvas,0,0)
+const data={
+worker:[[1,'Egg','A single egg rests on the cell floor. It usually hatches after about three days.'],[4,'Larva','A nurse feeds the curled larva as it grows. Notice how much of the cell it fills.'],[9,'Capping','Workers seal the cell. The larva prepares to pupate.'],[11,'Pupa','The eyes gradually darken, followed by the body.'],[21,'Emergence','The worker chews an opening in the wax cap and climbs out.']],
+nectar:[[1,'Nectar','A house bee places nectar in an open cell.'],[2,'Drying','Water evaporates as workers circulate air through the hive.'],[3,'Ripening','The sugars become more concentrated. Appearance alone cannot establish moisture content.'],[4,'Capped honey','Workers seal ripened honey under a pale wax cap.']],
+pollen:[[1,'Arrival','A forager unloads pollen carried on her hind legs.'],[2,'Packing','Workers compact pollen into layers. Different floral sources can give it different colors.'],[3,'Bee bread','Stored pollen supports brood rearing. Color alone cannot identify the plant.']]}
+let paused17=false,ticks17=0;function stop16(){clearInterval(timer);timer=0}
+function refresh(){
+ let list=data[point.type],step=list.filter(t=>t[0]<=value).pop(),worker=point.type==='worker'
+ el('name16').textContent=step[1];el('time16').textContent=(worker?'Day ':'Step ')+value+' / '+el('scrub16').max
+ el('explain16').textContent=step[2];el('scrub16').value=value
+ el('cut16').hidden=!(worker&&value>=9&&value<=20);if(el('cut16').hidden)inside=false
+ if(!el('cut16').hidden)el('explain16').textContent+=(inside?' Cutaway view. The intact wax cap normally hides this stage.':' Select See inside to reveal the developing bee.')
+ el('match17').textContent=point.type==='pollen'?'Choose Worker or Nectar':'Compare this stage'
+ el('cut16').textContent=inside?'Show wax cap':'See inside'
+ el('play16').textContent=timer?'Pause':paused17?'Resume':worker?'Play from egg':'Play stages'
+ el('zoom16').textContent=zoom?'Whole comb':'Magnify'
+ for(let [i,b] of [...el('steps16').children].entries())b.setAttribute('aria-pressed',list[i]===step)
+ for(let [i,k] of Object.keys(data).entries())el('paths16').children[i].setAttribute('aria-pressed',point.type===k)
+ draw()
+}
+function seek(n){paused17=false;stop16();value=+n;phase=value===21?1:0;refresh()}
+function select(o,n=o.value){
+ point=o;inside=false;let box=el('steps16');box.replaceChildren()
+ for(let [k,name] of data[o.type]){let b=document.createElement('button');b.textContent=name;b.onclick=()=>seek(k);box.append(b)}
+ el('scrub16').max=o.type==='worker'?21:data[o.type].length;seek(n)
+}
+Object.keys(data).forEach((k,i)=>el('paths16').children[i].onclick=()=>select(i?all.find(o=>o.type===k&&o.x>130&&o.x<820&&o.y>55):first,i?1:5))
+canvas.onclick=e=>{if(zoom){zoom=false;refresh();return}
+let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*960/r.width,y=(e.clientY-r.top)*780/r.height,D=o=>Math.hypot(x-o.x,y-o.y)
+let o=all.reduce((a,b)=>D(a)<D(b)?a:b);if(o!==point)select(o);zoom=true;refresh()}
+el('zoom16').onclick=()=>{zoom=!zoom;refresh()}
+el('cut16').onclick=()=>{inside=!inside;refresh()}
+el('scrub16').oninput=e=>seek(e.target.value)
+el('reset16').onclick=()=>{zoom=false;select(first,5)}
+el('play16').onclick=()=>{
+ if(timer){paused17=true;stop16();refresh();return}
+ if(!paused17){value=1;phase=0;zoom=true;ticks17=0}paused17=false;let worker=point.type==='worker'
+ timer=setInterval(()=>{
+ if(document.hidden)return
+ if(worker&&value===21){phase=Math.min(1,phase+.024);if(phase===1){stop16();refresh()}else draw();return}
+ if(++ticks17%(worker?12:24))return
+ if(value<+el('scrub16').max)value++;else stop16()
+ refresh()
+ },60);refresh()
+}
+const castes=[['Queen',8,10,16],['Worker',9,11,21],['Drone',10,12,24]]
+let cd=16,ct=0
+function compare(){
+ let oldG=g,oldPhase=phase
+ el('compareDay').textContent='Day '+cd+' of 24';el('clock17').value=cd
+ castes.forEach(([label,cap,pup,end],i)=>{
+ let stage=cd>=end?'Emerged':cd>=pup?'Pupa':cd>=cap?'Capped':cd>=4?'Larva':'Egg'
+ let day=cd>=end?21:cd>=pup?11+Math.round((cd-pup)*9/(end-pup-1)):cd>=cap?9:cd>=4?4+Math.round((cd-4)*4/(cap-5)):cd
+ el('stage'+i).textContent=stage
+ caste17=label;phase=day===21?1:0;g=el('face'+i).getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,320,360);g.translate(160,180);g.scale(3.5,3.5)
+ paint(first,day,true,day>=9&&day<21)
+ })
+ g=oldG;phase=oldPhase;caste17='Worker'
+ el('why17').textContent=cd<=3?'Look closely. The three eggs are hard to distinguish by sight.':cd<8?'Nurse bees feed all three larvae. A future queen receives abundant royal jelly.':cd<16?'The cells seal at slightly different times. Eyes gain color before the rest of the body.':cd<21?'The queen has emerged. The worker and drone still develop under wax.':cd<24?'The worker has emerged. The drone needs about three more days from day 21.':'All three have emerged. Compare the queen’s long abdomen with the drone’s broad head and large eyes.'
+}
+function halt17(){clearInterval(ct);ct=0;el('run17').textContent=cd===24?'Replay':'Play'}
+el('run17').onclick=()=>{if(ct){halt17();el('run17').textContent='Resume';return}
+ if(cd>=24)cd=1;compare();el('run17').textContent='Pause'
+ ct=setInterval(()=>{if(document.hidden)return;cd++;compare();if(cd===24)halt17()},850)}
+el('clock17').oninput=e=>{cd=+e.target.value;halt17();compare()}
+compare()
+const photos=[
+ ['Italian_honeybee_eggs_and_larvae.jpg','Benlisquare','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/','Eggs and larvae','Look for tiny pale grains and curled white bodies at the bottoms of open cells.'],
+ ['Bees_on_capped_brood.jpg','Einebillion','CC BY 4.0','https://creativecommons.org/licenses/by/4.0/','Capped brood','The tan caps cover developing workers. Adult bees are walking across the brood.'],
+ ['Apis_melliferapupae2_2019-09-06-19.23.35_ZS_PMax_UDR_(48697613626).jpg','USGS Bee Inventory and Monitoring Lab','US public domain','https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits','Pupae','Look for purple eyes against a still-pale body. These specimens have been removed from their cells.'],
+ ['Frame_of_capped_honey.jpg','Einebillion','CC BY 4.0','https://creativecommons.org/licenses/by/4.0/','Capped honey','Look at the pale wax covering the stored honey. Compare the color and pattern with brood caps.']]
+const paths=["5/5b/", "b/bc/", "1/19/", "6/64/"]
+let order=[],round=0,score=0,seq=0
+function show17(i,quiz){
+ let [name,author,license,link,title,explain]=photos[i],token=++seq
+ let image=el('image17'),src='https://upload.wikimedia.org/wikipedia/commons/',file=paths[i]+name
+ el('photoArea17').hidden=false;el('choices17').replaceChildren();el('next17').hidden=true
+ el('load17').textContent='Loading photograph…'
+ el('question17').textContent=quiz?'Photo '+(round+1)+' of 4 · Identify the subject':title+' · Reference photo'
+ el('reply17').textContent=quiz?'':explain
+ el('source17').href='https://commons.wikimedia.org/wiki/File:'+name;el('author17').textContent=author;el('lic17').textContent=license;el('lic17').href=link
+ const pic=document.createElement('img');pic.id='image17';pic.style.cssText=image.style.cssText;pic.alt=quiz?'Quiz specimen':title;pic.referrerPolicy='no-referrer';pic.hidden=true;image.replaceWith(pic)
+ let original=false
+ function choices(){
+ if(!quiz)return
+ for(let j=0;j<4;j++){let b=document.createElement('button');b.textContent=photos[j][4];b.onclick=()=>{
+ if(j===i)score++
+ el('choices17').replaceChildren();el('reply17').textContent=(i===j?'Correct. ':'This is '+title.toLowerCase()+'. ')+explain+' Score '+score+' / '+(round+1)+'.'
+ el('next17').hidden=false;el('next17').textContent=round===3?'Try again':'Next photo'}
+ el('choices17').append(b)}
+ }
+ pic.onload=()=>{if(token!==seq)return;pic.hidden=false;el('load17').textContent='';choices()}
+ pic.onerror=()=>{if(token!==seq)return;if(!original){original=true;pic.src=src+file;return}el('load17').textContent='Image unavailable here. Open the original below, then return to answer.';choices()}
+ pic.src=src+'thumb/'+file+'/960px-'+name
+}
+el('match17').onclick=()=>{
+ if(point.type==='pollen'){el('photoArea17').hidden=true;el('match17').textContent='Choose Worker or Nectar';return}
+ let i=point.type==='nectar'?3:value<9?0:value<11?1:value<21?2:1
+ show17(i,false)
+ if(point.type==='nectar'||value===21)el('question17').textContent=point.type==='nectar'?'Capped honey • Finished storage example':'Worker bees on capped brood • Adult reference'
+}
+el('quiz17').onclick=()=>{score=round=0;order=[0,1,2,3];for(let j=3;j>0;j--){let k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]]}show17(order[0],true)}
+el('next17').onclick=()=>{if(++round===4)el('quiz17').onclick();else show17(order[round],true)}
+
+select(first,5)
+})()
+</script>
+<section class="panel"><h2>Beta quick start</h2><p>Choose an apiary, refresh weather, record an inspection, then explore your virtual hive. Predictions are not measurements.</p><p id="summary9" aria-live="polite"></p></section><section class="panel" id="smart8"><h2>What should I do today?</h2><p id="weatherHeadline92" style="background:#e3eadb;padding:14px;border-radius:10px;font-weight:700">Weather not yet available — refresh forecast below.</p><p id="smartContext8"></p><label>Hive <select id="smartHive8"></select></label> <button id="refresh8">Refresh forecast</button><div id="tasks8" aria-live="polite"></div><h3>Inspection planner</h3><div id="windows8"></div><label>Planned inspection <input type="date" id="planDate8"></label> <button id="plan8">Save plan</button><div id="plans8"></div><h3>Potential nectar flow</h3><div id="nectar8"></div><h3>Pest and disease field guide</h3><select id="symptom8"><option value="">Choose an observation</option><option value="mite">High mite count / deformed wings</option><option value="beetle">Small dark beetles / slimed comb</option><option value="moth">Silk tunnels / webbing</option><option value="brood">Sunken or perforated brood cappings</option><option value="chalk">White or dark chalk-like mummies</option></select><p id="guide8">Select an observation for differential guidance, not a diagnosis.</p><p><small>Decision support only. No automatic diagnosis, background alerts or measured nectar flow. Verify conditions at the hive and consult local extension guidance.</small></p></section><section class="panel" id="livePanel"><h2>Live Hive Sync · Real apiary</h2><p>Connect this apiary to the living hive using Real Life mode. Weather is observed or forecast; colony advice is an estimate.</p><label>Apiary name <input id="apName" value="My apiary"></label><label>City, state or ZIP <input id="place" value="Robbins, North Carolina"></label><button id="lookup">Find location</button><button id="gps">Use GPS</button><div id="matches"></div><label>Latitude <input id="lat" type="number" step="any" value="35.43"></label><label>Longitude <input id="lon" type="number" step="any" value="-79.59"></label><button id="saveAp">Save apiary & refresh weather</button><select id="apiaries" aria-label="Saved apiaries"></select><p id="liveStatus" role="status">Robbins approximate coordinates. Select refresh to request live data.</p><div id="liveWeather"></div><h3>Management outlook</h3><div id="advice"></div><h3>Forage Explorer</h3><div class="panel"><h3>Satellite foraging territory</h3><p>Map uses your saved apiary coordinates. Loading imagery shares the map area with Esri. No plant locations are inferred from imagery.</p><label>Radius <input id="radius6" type="range" min="1" max="5" value="3"> <b id="radiusLabel6"></b></label><p id="area6"></p><button id="map6">Load satellite imagery</button><div style="position:relative;aspect-ratio:1;max-width:550px;background:#dce4d3;border-radius:12px;overflow:hidden"><img id="sat6" alt="Satellite imagery of selected apiary territory" style="width:100%;height:100%;object-fit:fill;display:none"><svg viewBox="0 0 400 400" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><circle cx="200" cy="200" r="180" fill="#ffd35a" fill-opacity=".12" stroke="#ffdf75" stroke-width="3" stroke-dasharray="8 5"/><circle cx="200" cy="200" r="6" fill="#f9b92e" stroke="white" stroke-width="2"/></svg></div><small>Imagery: Esri World Imagery and contributors. Circle is an approximate potential range, not observed flight paths.</small><p id="mapStatus6" role="status">Imagery not loaded.</p></div><div class="panel"><h3>Weather-adjusted forage outlook</h3><p id="flow6">Refresh live weather to estimate flight conditions.</p><small>Flight suitability is a heuristic, not a bloom or nectar measurement.</small></div><p id="forageNote"></p><label>Month <select id="bloomMonth"></select></label><div id="plants"></div><label>Confirmed plant observation <input id="plantObs" placeholder="Plant and bloom condition"></label><button id="addPlant">Record observation</button><div id="plantHistory"></div><h3>Real hive inspection journal</h3><label>Hive ID <input id="realHive" value="Hive 1"></label><label>Date <input id="inspectDate" type="date"></label><label>Frames of bees <input id="beeFrames" type="number" min="0" max="100"></label><label>Brood frames <input id="broodFrames" type="number" min="0" max="100"></label><label>Honey frames <input id="honeyFrames" type="number" min="0" max="100"></label><label>Queen status <select id="queenStatus"><option>Unknown</option><option>Seen</option><option>Eggs observed</option><option>Suspected queenless</option></select></label><label>Mites counted <input id="miteCount" type="number" min="0"></label><label>Bees sampled <input id="sampleCount" type="number" min="1"></label><label>Notes <textarea id="inspectNotes"></textarea></label><button id="saveInspection">Save inspection</button><button id="exportJournal">Export records</button><div id="journalHistory"></div></section><style>#livePanel label{display:block;margin:9px 0}#livePanel input,#livePanel select,#livePanel textarea{font:inherit;max-width:100%;padding:8px;border:1px solid #c6c0aa;border-radius:7px;background:white}#livePanel table{width:100%;border-collapse:collapse;font-size:14px}#livePanel td,#livePanel th{padding:7px 3px;border-bottom:1px solid #ddd;text-align:left}#livePanel .note{background:#edf0e5;padding:10px;border-radius:8px;margin:8px 0}</style><section class="panel" id="living9"><h2>The Living Hive · operating mode</h2><label>Mode <select id="mode7"><option value="learn">Learning — accelerated year</option><option value="real">Real Life — inspection snapshot</option></select></label><p id="sync7" role="status"></p><button id="apply7">Apply latest inspection for entered Hive ID</button><p><small>Estimates assume deep frames covered on both sides: 2,000 adults per bee frame, 5,000 developing workers per brood frame, 7 lb per full honey frame. Actual coverage varies. No automatic daily population prediction in Real Life mode.</small></p><div class="stats" id="stats"></div><p id="weather"></p><button onclick="advance(1)">Next day</button><button onclick="advance(7)">Next week</button><button class="secondary" onclick="toggle()" id="play">▶ Auto play</button></section><section class="panel"><h2>Inspect your hive</h2><p>Choose a frame to examine its simulated comb.</p><div class="frames" id="frames"></div><h3 id="frameTitle"></h3><canvas id="comb" width="600" height="260"></canvas><div class="legend">🟡 Honey · 🟠 Pollen · 🟤 Capped brood · ⚪ Larvae / eggs · Empty cells outlined</div><p id="frameInfo"></p><p id="cellInfo">Tap a cell to inspect its development.</p><button class="secondary" onclick="side=1-side;render()">Turn frame over</button></section><section class="panel"><h2>Beekeeper actions</h2><button onclick="act('feed')">Feed colony</button><button onclick="act('super')">Add super</button><button onclick="act('test')">Sample mites</button><button onclick="act('treat')">Simulate mite control</button><button onclick="act('harvest')">Harvest surplus</button><button onclick="act('queen')">Check queen</button><button onclick="act('split')">Make colony split</button><button onclick="act('rear')">Practice queen rearing</button><button onclick="act('remove')">Remove empty supers</button><p id="mentor"></p></section><section class="panel" id="scenePanel9"><style>
+#lab{background:#163d34;color:#fff9e8;border-radius:18px;padding:16px;margin:0 0 14px;position:relative}
+#lab h2{font:32px Georgia;margin:6px 0 12px}
+#lab small{color:#eaca85;letter-spacing:2px;font-size:11px}
+#lab button{font-weight:600;font-size:14px;min-height:44px;margin:0;background:#33564a;color:white;padding:9px}
+#lab button[aria-pressed=true],#lab #nextQ{background:#ffce66;color:#382606}
+#lab .bar{display:flex;gap:5px;margin:8px 0;align-items:center}
+#lab .bar button{flex:1}
+#lab canvas{display:block;width:100%;max-height:64dvh;object-fit:contain;aspect-ratio:1;touch-action:manipulation;background:#102b24}
+#lab p{font-size:15px;margin:9px 0;line-height:1.45}
+#lab.big{position:fixed;inset:0;overflow:auto;z-index:200;border-radius:0;padding-top:max(12px,env(safe-area-inset-top))}
+#lab.big canvas{width:min(100%,61dvh);margin:auto}
+#lab .bar:first-child{justify-content:space-between}#lab .bar:first-child button{flex:none}
+#proTools{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+#proTools label{min-width:0}#proTools label:has(#pFollow){grid-column:1/-1}
+nav.beta{flex-wrap:nowrap!important;position:static!important}
+nav.beta a{min-width:max-content!important}section{scroll-margin-top:8px}
+</style>
+<div id="lab"><div class="bar"><small>FIELD SCHOOL / 01</small><button id="expand">Expand</button></div>
+<h2>Read the comb</h2>
+<div class="bar" id="modes"><button>Natural</button><button>Guided</button><button>Challenge</button></div>
+<p id="prompt"></p><div id="guide141"><label>Find on the comb <select id="target141" style="font-size:16px;min-height:44px"></select></label><p id="info141" role="status"></p></div>
+<canvas id="plate" width="900" height="900" aria-label="Practice comb. Tap a bee or cell for details."></canvas>
+<div class="bar"><button id="freeze">Pause bees</button><button id="honey">Hide bees</button><button id="nextQ" hidden>Next</button></div>
+<p id="result" role="status"></p><small>ILLUSTRATED PRACTICE FRAME</small>
+</div>
+<script>
+(()=>{
+const by=id=>document.getElementById(id),can=by('plate'),g=can.getContext('2d'),bg=document.createElement('canvas');bg.width=bg.height=900
+const c=bg.getContext('2d'),TAU=Math.PI*2,spots=[],bees=[],tip={
+Queen:'Look for the long, tapered abdomen extending beyond the wings.',
+Drone:'The large eyes and broad abdomen distinguish this male bee.',
+Worker:'Workers have a shorter abdomen than the queen and smaller eyes than drones.',
+Egg:'Look for a single pale sliver on the floor of the cell.',
+Larva:'Notice the curled, pearly body in an open cell.',
+'Capped brood':'A tan wax cap protects the developing worker.',
+Honey:'Light wax caps cover stored honey near the top of this frame.',
+Pollen:'Packed pollen varies from yellow to deep orange.',
+Empty:'Look down into the dark, open cell.'}
+let seed=19;function rand14(){seed=seed*16807%2147483647;return seed/2147483647}
+function oval(k,x,y,a,b,color,angle=0){k.beginPath();k.ellipse(x,y,a,b,angle,0,TAU);k.fillStyle=color;k.fill()}
+function line(k,col,w,...pts){k.beginPath();for(let i=0;i<pts.length;i+=2)k.lineTo(pts[i],pts[i+1]);k.strokeStyle=col;k.lineWidth=w;k.lineCap='round';k.stroke()}
+c.fillStyle='#edb254';c.fillRect(0,0,900,900)
+for(let j=0;j<21;j++)for(let i=0;i<18;i++){
+let x=i*52+(j%2)*26,y=j*45,d=Math.hypot((x-445)/400,(y-520)/340)+rand14()*.12,n=rand14()
+let type=y<120+Math.abs(x-450)*.26?'Honey':d>1.22?'Empty':d>1?'Pollen':n<.1?'Empty':d<.55&&n<.44?'Egg':n<.58?'Larva':'Capped brood'
+if(x>22&&x<878&&y>24&&y<876)spots.push({x,y,type})
+let cap=type==='Honey'||type==='Capped brood',v=rand14()*10,grad=c.createRadialGradient(x-7,y-9,2,x,y,30)
+grad.addColorStop(0,cap?(type==='Honey'?'#fff1bd':'#e2aa69'):type==='Pollen'?'#ffbf30':'#341708')
+grad.addColorStop(.76,cap?(type==='Honey'?'#dfbb75':'#ad632c'):type==='Pollen'?(n>.5?'#d86b0e':'#a94c18'):'#753915')
+grad.addColorStop(1,'#e29b3f');c.beginPath()
+for(let a=0;a<6;a++)c.lineTo(x+29*Math.sin(a*TAU/6),y+29*Math.cos(a*TAU/6))
+c.closePath();c.fillStyle=grad;c.fill();c.strokeStyle='#ffce77';c.lineWidth=2;c.stroke()
+if(cap||type==='Pollen')for(let k=0;k<80;k++){let a=rand14()*TAU,r=23*Math.sqrt(rand14());oval(c,x+r*Math.cos(a),y+r*Math.sin(a),rand14()*2,1,k%2?'#55250935':'#fffadc42')}
+if(type==='Egg')line(c,'#fff8d9',5,x-3,y+8,x+2,y-7)
+if(type==='Larva')for(let a=.4;a<5.5;a+=.27)oval(c,x+12*Math.cos(a+v),y+12*Math.sin(a+v),8-a*.55,7,'hsl(42 60% '+(76+a*3)+'%)')
+}
+for(let i=0;i<9;i++)bees.push({type:i===4?'Queen':i===2?'Drone':'Worker',cx:140+i%3*300,cy:145+Math.floor(i/3)*295,angle:rand14()*TAU})
+function insect(b,i,t){
+let q=b.type==='Queen',d=b.type==='Drone',a=t*.45+i*4
+b.x=b.cx+42*Math.sin(a);b.y=b.cy+36*Math.cos(a*.7)
+g.save();g.translate(b.x,b.y);g.rotate(b.angle+.35*Math.sin(a));g.scale(.87,.87)
+oval(g,6,13,47,q?105:80,'#2d120974')
+for(let s of [-1,1]){
+for(let j=0;j<3;j++){let y=j*23-31;line(g,'#361f0d',6,s*14,y,s*46,y+14*(j-1),s*58,y+31*(j-1)+4*Math.sin(10*t+i+j+s))}
+line(g,'#311708',3,s*9,-62,s*13,-85,s*31,-96)}
+let len=q?106:d?75:64
+for(let j=0;j<7;j++){let y=18+j*len/7,w=(d?37:31)*Math.sqrt(1-(j/7)**2)*(q?1-j*.05:1)
+oval(g,0,y,w,16,'#321e11');oval(g,0,y-5,w-1,12,q?'#bb5c19':d?'#654121':'#d38a29');oval(g,-9,y-6,6,4,'#ffe58455')}
+oval(g,0,-52,26,23,'#271e16')
+for(let s of [-1,1]){oval(g,s*(d?13:21),-54,d?15:9,19,'#100e0d');oval(g,s*19-2,-61,3,5,'#829697')}
+oval(g,0,-15,33,34,'#78421c')
+for(let j=0;j<210;j++){let z=j*2.4,r=Math.sqrt(j/210)*32;line(g,j%3?'#e6a64399':'#ffe6aa99',1.6,r*Math.cos(z),r*Math.sin(z)-15,(r+6)*Math.cos(z),(r+6)*Math.sin(z)-15)}
+for(let s of [-1,1])for(let j=0;j<2;j++){
+g.save();g.translate(s*17,-12);g.rotate(-s*(.35+j*.41));let l=47-j*12
+oval(g,0,l,16,l,'#e4f6ff88');g.strokeStyle='#443e3277';g.lineWidth=2;g.stroke()
+line(g,'#50443788',1,0,0,5,l,-7,l*1.8);line(g,'#50443788',1,5,l,-13,l*.8);g.restore()}
+g.restore()}
+let mode=1,paused=false,hide=false,t=0,last=0,idx=0,chosen=null,solved=false
+const tasks=['Queen','Larva','Drone','Egg','Pollen','Capped brood','Honey','Worker']
+const picker=by('target141')
+for(const name of Object.keys(tip)){let opt=document.createElement('option');opt.value=opt.textContent=name;picker.append(opt)}
+function guide(name,point){
+picker.value=name
+let bee=bees.find(o=>o.type===name)
+hide=!bee
+by('honey').textContent=hide?'Show bees':'Hide bees'
+chosen=point||bee||spots.filter(o=>o.type===name).sort((a,b)=>Math.hypot(a.x-450,a.y-450)-Math.hypot(b.x-450,b.y-450))[0]
+by('info141').textContent=tip[name]
+}
+picker.onchange=()=>guide(picker.value)
+function frame(ms){requestAnimationFrame(frame);if(ms-last<45)return
+if(!paused)t+=Math.min(ms-last,100)/1000;last=ms
+let rect=can.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return
+g.drawImage(bg,0,0);if(!hide)bees.forEach((b,i)=>insect(b,i,t))
+if(chosen){g.strokeStyle='#11362a';g.lineWidth=13;g.beginPath();g.arc(chosen.x,chosen.y,bees.includes(chosen)?109:29,0,TAU);g.stroke();g.strokeStyle='#62ffe3';g.lineWidth=7;g.stroke()}}
+function setup(m){mode=m;solved=false;chosen=null;hide=m===2&&!['Queen','Worker','Drone'].includes(tasks[idx])
+by('honey').textContent=hide?'Show bees':'Hide bees'
+by('guide141').hidden=m!==1
+if(m===1)guide('Queen')
+by('honey').hidden=m===2;by('nextQ').hidden=true;by('result').textContent='';by('prompt').textContent=m===2?'Challenge '+(idx+1)+' / 8 · Find the '+tasks[idx].toLowerCase()+'.':m===1?'Pick a subject or tap the comb. The ring marks your selection.':'Tap a bee or cell to inspect it. Hide the bees to see the wax underneath.'
+Array.from(by('modes').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===m))}
+Array.from(by('modes').children).forEach((b,i)=>b.onclick=()=>setup(i))
+by('honey').onclick=e=>{hide=!hide;if(mode===1){if(hide&&bees.includes(chosen))guide('Larva');else if(!hide)guide('Queen')}else chosen=null;e.target.textContent=hide?'Show bees':'Hide bees'}
+by('freeze').onclick=e=>{paused=!paused;e.target.textContent=paused?'Resume bees':'Pause bees'}
+by('expand').onclick=e=>{let v=by('lab').classList.toggle('big');e.target.textContent=v?'Close':'Expand';document.body.classList.toggle('lock12',v)}
+by('nextQ').onclick=()=>{idx=(idx+1)%tasks.length;setup(2)}
+can.onclick=e=>{if(solved)return;let r=can.getBoundingClientRect(),x=(e.clientX-r.left)*900/r.width,y=(e.clientY-r.top)*900/r.height,D=o=>Math.hypot(o.x-x,o.y-y)
+chosen=(!hide&&bees.find(o=>D(o)<88))||spots.reduce((a,b)=>D(a)<D(b)?a:b)
+if(mode===1){guide(chosen.type,chosen);return}let name=chosen.type,ok=name===tasks[idx]
+by('result').textContent=(mode===2?ok?'Correct! ':'Try again. ':'')+name+' • '+tip[name]
+if(mode===2&&ok){solved=true;by('nextQ').hidden=false;by('nextQ').textContent=idx===7?'Play again':'Next'}}
+setup(1);requestAnimationFrame(frame)
+})()
+</script>
+<details class="field15">
+<summary>Compare two real frames</summary>
+<p>Look for the color and placement of the wax caps. Photos load from Wikimedia when opened and may use up to 9 MB each. Switch between these two Langstroth frames and compare them with the illustrated comb above.</p>
+<button id="brood15">Worker brood</button><button id="honey15">Capped honey</button>
+<figure style="margin:10px 0"><img id="photo15" style="width:100%;border-radius:12px" hidden><figcaption id="cap15"></figcaption></figure>
+<a id="src15" target="_blank" rel="noopener">Open original photograph</a> · Einebillion, Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+</details>
+<style>.field15{background:#f7f0db;border-radius:14px;padding:16px;margin-bottom:18px}.field15 summary{font:bold 20px Georgia;cursor:pointer}.field15 button[aria-pressed=false]{background:#e0e5d7}.field15 figcaption{line-height:1.5}</style>
+<script>
+(()=>{
+let id=x=>document.getElementById(x),view=id('photo15'),box=view.closest('details')
+function show(n){
+ let name=n?'Frame_of_capped_honey.jpg':'Bees_on_capped_brood.jpg'
+ let url='https://upload.wikimedia.org/wikipedia/commons/thumb/'+(n?'6/64/':'b/bc/')+name+'/960px-'+name
+ id('src15').href='https://commons.wikimedia.org/wiki/File:'+name
+ id('brood15').setAttribute('aria-pressed',!n);id('honey15').setAttribute('aria-pressed',!!n)
+ view.hidden=true;view.alt=name.replaceAll('_',' ').slice(0,-4)
+ let cap=id('cap15');cap.textContent='Loading photo…'
+ view.onload=()=>{view.hidden=false;cap.textContent=n?'Capped honey • Trace the pale wax across the frame.':'Capped worker brood • Look for tan cappings and the open cells between them.'}
+ let original=false
+view.onerror=()=>{if(!original){original=true;cap.textContent='Loading full-size original…';view.src=url.replace('/thumb/','/').split('/960px-')[0];return}view.hidden=true;cap.textContent='Photo unavailable here. Use the original photo link below.'}
+ view.src=url
+}
+box.ontoggle=()=>{if(box.open&&!view.hasAttribute('src'))show(0)}
+id('brood15').onclick=()=>show(0);id('honey15').onclick=()=>show(1)
+})()
+</script>
+<div id="legacy12"><h2>3D apiary workshop</h2><p>Drag to orbit the hive. Open the lid, lift a frame, and turn it to inspect both sides.</p><div id="scene3" style="height:390px;position:relative;background:#b8c9a4;border-radius:12px;overflow:hidden;touch-action:none"><canvas id="view3" style="width:100%;height:100%;touch-action:none"></canvas></div><button onclick="lidOpen=!lidOpen; if(!lidOpen)lifted=false">Open / close lid</button><button onclick="lidOpen=true;lifted=!lifted">Lift / return frame</button><button onclick="side=1-side;render()">Turn frame</button><button onclick="yaw=-.65;pitch=.45;zoom=1">Reset view</button><label>Zoom <input type="range" min="0.7" max="1.8" step=".05" value="1" oninput="zoom=+this.value"></label><p id="detail3"></p><small>Procedural 3D geometry; not photographic. Frame contents are representative of modeled colony totals.</small></div></section><section class="panel"><h2>Field journal</h2><div id="log"></div><button class="secondary" onclick="save()">Save progress</button><button class="secondary" onclick="load()">Resume saved game</button><button class="secondary" onclick="reset()">Restart year</button></section><section class="panel"><h2>About this model</h2><p>Educational prototype, not a predictive colony model or treatment guide. Learning weather is synthetic; Real Life uses the latest fetched local weather when available. Brood cohorts mature after 21 days; nutrition, season and mites influence growth. Frame cells show estimated brood ages from colony cohorts, not individually tracked bees. Queen replacement assumes successful mating; swarm and split thresholds are illustrative. Version 0.2 saves are not imported. Real management requires local conditions and expert guidance.</p><a href="https://entomology.ces.ncsu.edu/apiculture/">NC State Extension apiculture resources</a></section><section class="panel" id="school9"><h2>Field school</h2><p id="progress9"></p><div id="lesson9"></div><button id="next9">Next lesson</button></section><section class="panel" id="backup9"><h2>Private data backup</h2><p>Export all saved apiaries, inspection plans, plant observations, saved learning colonies and lesson progress. Save your learning game first using its existing Save button. Backups contain private coordinates; keep them secure.</p><button id="export9">Export backup</button><label>Restore backup <input type="file" id="import9" accept="application/json,.json"></label><p id="backupStatus9" role="status"></p></section></main><script>
+const $=id=>document.getElementById(id);let s,selected=4,timer=null,side=0,active=0,hives=[],cells=[];const initial=()=>({day:0,bees:9500,honey:18,mites:80,brood:Array.from({length:21},()=>220),supers:0,harvest:0,queen:true,log:['Your nucleus colony is installed in early spring.'],seed:42,lastTest:null,queenDay:null,swarm:0,name:"Original hive"});s=initial();hives=[s];let mode7='learn', live7=null, practice7=null, real7=null, observed7=null;
+function flight7(c){return Math.max(0,Math.min(1,(c.temp-50)/20))*Math.max(0,1-(c.wind||0)/25)*(c.rain?0.08:1)}
+function setMode7(m){if(m===mode7)return;stop();if(m==='real'){practice7={hives,active};real7=initial();real7.name='Unlinked snapshot';real7.bees=0;real7.brood=Array(21).fill(0);real7.honey=0;real7.queen=false;hives=[real7];active=0;s=real7;observed7=null;}else{hives=practice7.hives;active=practice7.active;s=hives[active];}mode7=m;document.querySelectorAll('button[onclick^="advance"],button[onclick^="act"],#play,button[onclick="save()"],button[onclick="load()"],button[onclick="reset()"]').forEach(b=>b.disabled=m==='real');render()}
+window.hiveWeather7=(w,site)=>{live7=w?{w,site}:null;if(mode7==='real')render()};
+window.applyInspection7=(r,site)=>{if(mode7!=='real'){document.getElementById('mode7').value='real';setMode7('real')}if(!r)return;observed7={r,site};s.name='Inspection snapshot';s.bees=Math.round(Number(r.bees)*2000);s.honey=Number(r.honey)*7;s.brood=Array(21).fill(Math.round(Number(r.brood)*5000/21));s.queen=r.queen==='Seen'||r.queen==='Eggs observed';s.lastTest=r.mites!==''&&Number(r.sample)>0?Math.round(1000*Number(r.mites)/Number(r.sample))/10:null;s.mites=0;s.log=['Inspection snapshot: '+r.date+'; frame totals converted using illustrative assumptions.'];render()};
+function rand(){s.seed=(1664525*s.seed+1013904223)>>>0;return s.seed/4294967296}function date(){if(mode7==='real')return new Date();let d=new Date(2027,2,1);d.setDate(d.getDate()+s.day);return d}function climate(){let m=date().getMonth();if(mode7==='real'&&live7){let c=live7.w.current;return {temp:c.temperature_2m,wind:c.wind_speed_10m,rain:c.precipitation>0,flow:0,season:"Local weather",live:true}}return {temp:[45,50,59,69,77,85,89,87,80,70,59,49][m],flow:[0,0,.35,1.3,1.5,.65,.18,.12,.4,.45,.05,0][m],season:['Winter','Winter','Spring','Spring','Spring','Summer','Summer','Summer','Fall','Fall','Fall','Winter'][m]}}function note(t){s.log.unshift(date().toLocaleDateString('en-US',{month:'short',day:'numeric'})+' — '+t);s.log=s.log.slice(0,80)}function advanceOne(n){for(let i=0;i<n&&s.day<365&&s.bees>0;i++){let c=climate(),rain=rand()<.23,food=s.honey>2?1:.2,ratio=s.mites/Math.max(1,s.bees),emerge=s.brood.shift(),capacity=1+s.supers*.35,eggs=s.queen?Math.round(Math.min(1800,s.bees*.085)*Math.min(1,c.flow+.12)*food*Math.max(.2,1-ratio*5)*Math.max(.1,1-s.brood.reduce((a,b)=>a+b,0)/26000)):0;s.brood.push(eggs);s.bees=Math.max(0,Math.round(s.bees+emerge*(food===1?.94:.35)-s.bees*((c.temp<55?.006:.025)+ratio*.14+(food===1?0:.06))));s.honey=Math.max(0,Math.min(65*capacity,s.honey+(rain?0:c.flow*s.bees/14000)-s.bees/42000-s.brood.reduce((a,b)=>a+b,0)/90000));s.mites=Math.max(0,s.mites*(eggs>100?1.012:0.997));s.day++;
+if(s.queenDay!==null && s.day>=s.queenDay){s.queen=true;s.queenDay=null;note('Replacement queen has begun laying in this simplified scenario. Real mating success is variable.');}
+if(c.flow>1 && s.bees>26000 && s.brood.reduce((a,b)=>a+b,0)>15000){s.swarm+=1;}else{s.swarm=Math.max(0,s.swarm-1);}
+if(s.swarm===4)note('Swarm preparations: inspect queen cells and consider a managed split.');
+if(s.swarm>=10 && s.queen){s.bees=Math.round(s.bees*.55);s.queen=false;s.queenDay=s.day+21;s.swarm=0;note('A swarm departed with the old queen. A replacement queen is developing.');}if(s.day%7===0){if(s.honey<5)note('Food reserves are low. Inspect stores.');if(s.mites/Math.max(1,s.bees)>.03)note('Mite pressure is elevated. Sample and plan control.');if(s.bees>35000&&s.supers===0)note('Crowding risk: inspect for swarm preparations.');}}if(s.day>=365||s.bees===0){note(s.bees===0?'Colony lost. Review your journal and restart.':'Year complete. Review colony survival and harvest.')}render()}
+function advance(n){if(mode7==='real')return;let old=s;for(let i=0;i<n;i++){if(hives.every(h=>h.day>=365||!h.bees)){stop();break}for(const h of hives){s=h;if(s.day<365&&s.bees>0)advanceOne(1);}}s=old;render();}
+function switchHive(i){active=i;s=hives[i];render();}
+function act(a){if(mode7==='real')return;if(s.day>=365||!s.bees)return;let c=climate();if(a==='split'){if(hives.length>=4||s.bees<18000||s.brood.reduce((a,b)=>a+b,0)<8000||c.temp<65||!s.queen){note('Split unavailable: this model requires a strong queenright colony, brood, warm weather and an available hive slot.');}else{let child=JSON.parse(JSON.stringify(s));child.name='Hive '+(hives.length+1);child.bees=Math.floor(s.bees*.4);s.bees-=child.bees;child.honey=s.honey*.35;s.honey-=child.honey;child.brood=s.brood.map(x=>Math.floor(x*.4));s.brood=s.brood.map((x,i)=>x-child.brood[i]);child.mites=s.mites*.4;s.mites-=child.mites;child.queen=false;child.queenDay=s.day+24;child.swarm=0;child.supers=0;child.harvest=0;child.lastTest=null;child.log=['Split established with young brood; replacement queen development and mating are modeled.'];hives.push(child);s.swarm=0;note('Created a queenless split with young brood and food. The original retains its queen.');}}if(a==='rear'){if(!s.queen&&s.queenDay===null&&s.brood.slice(-5).some(x=>x>0)&&c.temp>=65){s.queenDay=s.day+24;note('Young brood available: simulated emergency queen rearing started.');}else note('Queen rearing lesson: queens develop in about 16 days from egg; mating and onset of laying take additional time. A queenright hive needs a separate managed cell-building setup.');}if(a==='remove'){if(s.supers&&s.honey<=55){s.supers--;note('Removed a modeled empty super.');}else note('Inspect storage before removing supers.');}if(a==='feed'){if(s.supers){note('Remove harvest supers before simulated syrup feeding.');}else{s.honey+=5;note('Added 5 lb equivalent feed to support reserves. Feeding needs depend on conditions.')}}if(a==='super'){if(s.supers<3){s.supers++;note('Added storage space. A super does not guarantee swarm prevention.')}else note('Maximum prototype supers reached.')}if(a==='test'){s.lastTest=(s.mites/Math.max(1,s.bees)*100).toFixed(1);note('Simulated adult-bee mite sample: '+s.lastTest+' mites per 100 bees.')}if(a==='treat'){s.mites*=.25;note('Abstract mite-control event reduced modeled mites. Real products require label-compliant use, temperature and honey-super checks.')}if(a==='harvest'){let h=s.supers?Math.max(0,s.honey-55):0;s.honey-=h;s.harvest+=h;note(h?'Harvested '+h.toFixed(1)+' lb of modeled surplus.':'No harvestable surplus under this model’s conservative reserve rule.')}if(a==='queen')note(s.queen?'Queen present; look for eggs and brood pattern as evidence of laying.':'Queen absent.');render()}
+function render(){let c=climate(),b=s.brood.reduce((a,b)=>a+b,0);$('date').textContent=date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+' · Day '+s.day+' / 365';$('apiary').innerHTML=hives.map((h,i)=>`<button class="${i===active?'':'secondary'}" onclick="switchHive(${i})">${h.name}</button>`).join('');$('stats').innerHTML=[['Adult bees',s.bees.toLocaleString()],['Developing brood',Math.round(b).toLocaleString()],['Food stores',s.honey.toFixed(1)+' lb'],['Honey harvested',s.harvest.toFixed(1)+' lb'],['Queen',s.queen?'Laying':s.queenDay!==null?'Replacement pending':'Absent'],['Swarm pressure',s.swarm>=4?'High':s.swarm?'Rising':'Low'],['Honey supers',s.supers],['Last mite sample',s.lastTest===null?'Not sampled':s.lastTest+'%']].map(x=>`<div class="stat"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');$('weather').textContent=c.season+' · Typical daytime '+c.temp+'°F · Forage '+(c.flow>1?'strong':c.flow>.3?'moderate':'limited');$('frames').innerHTML=Array.from({length:10},(_,i)=>`<button class="${i===selected?'active':''}" onclick="selected=${i};render()">${i+1}</button>`).join('');$('frameTitle').textContent='Brood box · Frame '+(selected+1)+' · Side '+(side?'B':'A');$('frameInfo').textContent=selected<2||selected>7?'Outer frames typically contain more food stores.':'Central frames typically contain more brood. Eggs, larvae and capped brood represent different development stages.';$('mentor').textContent=s.day>=365?'Year complete.':s.bees===0?'Colony lost.':s.honey<8?'Mentor: check food reserves before advancing time.':c.flow>1?'Mentor: inspect brood pattern, available space and swarm preparations.':c.temp<55?'Mentor: avoid unnecessary cold-weather disturbance.':'Mentor: monitor food and mite pressure regularly.';$('log').innerHTML=s.log.map(x=>'<p>'+x+'</p>').join('');draw(b);if(mode7==='real'){ $('date').textContent='Real Life · '+date().toLocaleDateString();$('weather').textContent=live7?'Local weather · '+c.temp+'°F · '+c.wind+' mph · '+(c.rain?'precipitation':'no current precipitation'):'Live weather unavailable — animation uses seasonal fallback';$('mentor').textContent='Read-only inspection snapshot. Use journal to record actual management.';$('sync7').textContent=observed7?'Estimated snapshot from '+observed7.r.date+' · '+observed7.site+' · '+observed7.r.hive:'No inspection linked. Enter complete frame counts and apply an inspection.';if(!observed7)$('stats').innerHTML='<p>No colony observations linked.</p>';else{$('stats').children[4].querySelector('b').textContent=observed7.r.queen;$('stats').children[5].querySelector('b').textContent='Not assessed';$('stats').children[3].querySelector('b').textContent='Not recorded';$('stats').children[6].querySelector('b').textContent='Not recorded'}}else $('sync7').textContent='Practice colony · synthetic seasonal weather · independent of real records.'}
+function draw(b){let ctx=$('comb').getContext('2d');ctx.clearRect(0,0,600,260);cells=[];let center=1-Math.abs(selected-4.5)/5;for(let r=0;r<10;r++)for(let col=0;col<24;col++){let x=14+col*24+(r%2)*12,y=13+r*25;let v=((Math.sin(r*127.1+col*311.7+selected*71+side*19)*43758.5453)%1+1)%1;let dist=Math.hypot((x-300)/265,(y-150)/112), brood=Math.min(.94,b/12000)*center,food=Math.min(.95,s.honey/35);let kind='empty',age=null;if(dist<Math.sqrt(brood)&&v>.09&&b>0){let target=v*b,acc=0;for(let j=0;j<21;j++){acc+=s.brood[j];if(target<acc){age=20-j;break}}kind=age<3?'egg':age<9?'larva':'capped';}else if(y<35+food*55||dist>1.05&&v<food)kind=food>.03?'honey':'empty';else if(dist<Math.sqrt(brood)+.22&&v<.72)kind='pollen';cells.push({x,y,kind,age});ctx.beginPath();for(let k=0;k<6;k++){let a=Math.PI/3*k+Math.PI/6;ctx.lineTo(x+13*Math.cos(a),y+13*Math.sin(a))}ctx.closePath();let g=ctx.createRadialGradient(x-3,y-4,1,x,y,13);let colors={egg:['#69431e','#d9ad63'],larva:['#69431e','#d9ad63'],capped:['#bd9564','#80532e'],honey:['#fbd66c','#a96912'],pollen:['#e9a33c','#92501e'],empty:['#785025','#e4c183']}[kind];g.addColorStop(0,colors[0]);g.addColorStop(1,colors[1]);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#e3bd78';ctx.lineWidth=1.5;ctx.stroke();if(kind==='egg'||kind==='larva'){ctx.strokeStyle='#fff8e4';ctx.lineWidth=kind==='egg'?2:5;ctx.beginPath();if(kind==='egg'){ctx.moveTo(x,y-4);ctx.lineTo(x+1,y+4)}else ctx.arc(x,y,5,.2,5);ctx.stroke();}}}
+$('comb').addEventListener('click',e=>{let r=$('comb').getBoundingClientRect(),x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*260/r.height;let c=cells.reduce((a,b)=>Math.hypot(a.x-x,a.y-y)<Math.hypot(b.x-x,b.y-y)?a:b);$('cellInfo').textContent=c.age!==null?'Worker '+c.kind+' · modeled day '+(c.age+1)+' of 21.':({honey:'Honey: stored carbohydrate fuel.',pollen:'Pollen: protein and nutrients for brood rearing.',empty:'Empty cell: available for brood or food.'}[c.kind]);});
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Auto play'}function toggle(){if(timer){stop();return}timer=setInterval(()=>advance(1),350);$('play').textContent='Ⅱ Pause'}function save(){try{localStorage.setItem('honeybox-v3',JSON.stringify({hives,active}));note('Progress saved on this device.')}catch(e){note('Browser storage unavailable.')}render()}function load(){try{let v=localStorage.getItem('honeybox-v3');if(v){stop();let data=JSON.parse(v);hives=data.hives;active=data.active;s=hives[active];render()}else{note('No saved game found.');render()}}catch(e){note('Unable to load saved game.');render()}}function reset(){if(confirm('Restart your colony?')){stop();s=initial();hives=[s];active=0;render()}}render();
+let yaw=-.65,pitch=.45,zoom=1,lidOpen=false,lifted=false;const cv3=document.getElementById('view3'),g3=cv3.getContext('2d');let drag3=null;cv3.onpointerdown=e=>{drag3=[e.clientX,e.clientY];cv3.setPointerCapture(e.pointerId)};cv3.onpointermove=e=>{if(drag3){yaw+=(e.clientX-drag3[0])*.012;pitch=Math.max(.12,Math.min(1.25,pitch+(e.clientY-drag3[1])*.009));drag3=[e.clientX,e.clientY]}};cv3.onpointerup=cv3.onpointercancel=()=>drag3=null;
+function scene3(t){if($('legacy12').hidden||document.hidden){setTimeout(()=>requestAnimationFrame(scene3),500);return}let w=cv3.clientWidth,h=cv3.clientHeight;if(!w||!h){requestAnimationFrame(scene3);return}if(cv3.width!==w||cv3.height!==h){cv3.width=w;cv3.height=h}let month=date().getMonth(),winter=month===11||month<2,fall=month>=8&&month<=10;let sky=g3.createLinearGradient(0,0,0,h);sky.addColorStop(0,winter?'#91a5b4':'#87b6d1');sky.addColorStop(.55,'#e0e8cf');sky.addColorStop(.56,winter?'#a5a18b':fall?'#b39a60':'#82985d');sky.addColorStop(1,winter?'#777563':fall?'#76633b':'#536b3c');g3.fillStyle=sky;g3.fillRect(0,0,w,h);let faces=[],scale=Math.min(w/5,h/4.8)*zoom,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);function proj(v){let x=v[0]*cy-v[2]*sy,z=v[0]*sy+v[2]*cy;return [w/2+x*scale,h*.62-(v[1]*cp-z*sp)*scale,z*cp+v[1]*sp]}function poly(v,c,stroke){let q=v.map(proj);faces.push({q,c,stroke,z:q.reduce((a,b)=>a+b[2],0)/q.length})}function box(x,y,z,a,b,d,c){let v=[[x,y,z],[x+a,y,z],[x+a,y+b,z],[x,y+b,z],[x,y,z+d],[x+a,y,z+d],[x+a,y+b,z+d],[x,y+b,z+d]];let shades=[.8,.95,.7,1,.65,.9];[[0,1,2,3],[4,7,6,5],[0,3,7,4],[3,2,6,7],[1,5,6,2],[0,4,5,1]].forEach((f,i)=>{let rgb=c.map(n=>Math.round(n*shades[i]));poly(f.map(j=>v[j]),`rgb(${rgb.join(',')})`,'#79512d')})}let wood=[207,160,91],base=.25;box(-1.2,0,-.9,.17,.25,1.8,[104,79,50]);box(1.03,0,-.9,.17,.25,1.8,[104,79,50]);box(-1.15,base,-1,2.3,.12,2.1,wood);let top=.37+.83+s.supers*.38;for(let y=.37;y<top-.01;y+=.83){let bh=Math.min(.83,top-y);box(-1.1,y,-.95,.12,bh,1.9,wood);box(.98,y,-.95,.12,bh,1.9,wood);box(-.98,y,-.95,1.96,bh,.12,wood);box(-.98,y,.83,1.96,bh,.12,wood)}for(let i=0;i<10;i++){if(lifted&&i===selected)continue;box(-.94+i*.19,top-.09,-.84,.14,.09,1.68,i===selected?[245,200,100]:wood)}if(!lidOpen)box(-1.2,top,-1.05,2.4,.15,2.1,[185,187,174]);else box(-1.2,top+.1,-1.5,2.4,.15,.4,[185,187,174]);if(lifted){let x=-.05,y=top+.18,z=-.8;box(x,y,z,.1,.07,1.6,wood);box(x,y+.68,z,.1,.09,1.6,wood);box(x,y,z,.1,.75,.07,wood);box(x,y,z+1.53,.1,.75,.07,wood);for(let r=0;r<9;r++)for(let k=0;k<21;k++){let zz=z+.09+k*.067+(r%2)*.033,yy=y+.1+r*.065,cell=cells[(r*24+k)%Math.max(1,cells.length)],kind=cell?.kind||'empty',col={egg:'#bd944c',larva:'#d7c7a0',capped:'#a8784b',honey:'#e5b53f',pollen:'#c77d30',empty:'#b78d47'}[kind];let xx=x+(side?.11:-.01);poly(Array.from({length:6},(_,j)=>[xx,yy+.038*Math.sin(j*Math.PI/3),zz+.038*Math.cos(j*Math.PI/3)]),col,'#88612e');let inset=kind==='empty'||kind==='egg'||kind==='larva';if(inset){let xx2=xx+(side?.002:-.002);poly(Array.from({length:6},(_,j)=>[xx2,yy+.025*Math.sin(j*Math.PI/3),zz+.025*Math.cos(j*Math.PI/3)]),kind==='empty'?'#765021':kind==='egg'?'#a17a39':'#f2e0b3','#9d7437');if(kind==='egg')poly([[xx2,yy-.012,zz-.004],[xx2,yy+.012,zz-.004],[xx2,yy+.012,zz+.004],[xx2,yy-.012,zz+.004]],'#fff6dc','#e8d7ad')}}}faces.sort((a,b)=>a.z-b.z);for(let f of faces){g3.beginPath();f.q.forEach((v,i)=>i?g3.lineTo(v[0],v[1]):g3.moveTo(v[0],v[1]));g3.closePath();g3.fillStyle=f.c;g3.fill();g3.strokeStyle=f.stroke;g3.lineWidth=.65;g3.stroke()}let c=climate(),flight=flight7(c);function bee(q,angle,size,queen=false,fly=false){g3.save();g3.translate(q[0],q[1]);g3.rotate(angle);g3.scale(size,size);g3.strokeStyle='#49351f';g3.lineWidth=.8;for(let j=0;j<3;j++)for(let sign of [-1,1]){g3.beginPath();g3.moveTo(j*2-3,sign*1.5);g3.lineTo(j*2-4,sign*5);g3.lineTo(j*2-6,sign*7);g3.stroke()}let wing=fly?2+Math.abs(Math.sin(t*.045))*4:2;g3.fillStyle='rgba(230,240,238,.7)';for(let sign of [-1,1]){g3.beginPath();g3.ellipse(-2,sign*wing,6,2.4,sign*.45,0,Math.PI*2);g3.fill();g3.stroke()}let grad=g3.createLinearGradient(0,-4,0,4);grad.addColorStop(0,'#f3c46d');grad.addColorStop(.6,'#b47726');grad.addColorStop(1,'#65401c');g3.fillStyle=grad;g3.beginPath();g3.ellipse(-5,0,queen?9:6,3.5,0,0,Math.PI*2);g3.fill();g3.save();g3.clip();g3.fillStyle='#46301e';for(let j=-12;j<0;j+=3)g3.fillRect(j,-5,1.6,10);g3.restore();let thorax=g3.createRadialGradient(0,-1,.3,1,0,4);thorax.addColorStop(0,'#d5a65f');thorax.addColorStop(1,'#60401e');g3.fillStyle=thorax;g3.beginPath();g3.ellipse(1,0,3.5,3.5,0,0,Math.PI*2);g3.fill();g3.fillStyle='#30271e';g3.beginPath();g3.ellipse(5,0,2.7,2.5,0,0,Math.PI*2);g3.fill();g3.beginPath();g3.moveTo(6,-1);g3.lineTo(9,-4);g3.moveTo(6,1);g3.lineTo(9,4);g3.stroke();g3.restore()}
+for(let i=0;i<Math.min(18,Math.ceil(s.bees/800))*flight;i++){let a=t*.001*(.7+i%3*.2)+i*2.4;bee(proj([Math.cos(a)*1.65,.7+Math.sin(a*1.7+i)*.55,Math.sin(a)*1.5]),a,.85,false,true)}if(lifted&&s.bees>0){for(let i=0;i<Math.min(25,Math.ceil(s.bees/700));i++){let a=t*.0002+i*2.39,yy=top+.45+Math.sin(a*1.3)*.22,zz=Math.cos(a)*.62; if(c.temp<50){yy=top+.45+Math.sin(a)*.10;zz=Math.cos(a)*.22}bee(proj([side?.07:-.07,yy,zz]),a,Math.max(.65,zoom*.9),false,false)}if(s.queen)bee(proj([side?.08:-.08,top+.47,Math.sin(t*.00012)*.4]),.4,zoom*1.15,true,false)}document.getElementById('detail3').textContent=lifted?'Frame '+(selected+1)+' lifted • Side '+(side?'B':'A')+' • use the detailed cell inspector above for developmental stages.':lidOpen?'Lid open • ten frame top bars visible.':'Hive closed • entrance activity illustrated.';requestAnimationFrame(scene3)}requestAnimationFrame(scene3);
+</script><script>(()=>{const $=id=>document.getElementById(id), el=(tag,t)=>{let n=document.createElement(tag);n.textContent=t;return n}, key='honeybox-live-v05';let db;try{db=JSON.parse(localStorage.getItem(key))}catch{};db=db||{active:'default',sites:{default:{name:'My apiary',place:'Robbins, North Carolina',lat:35.43,lon:-79.59,records:[],plants:[]}}};let site=()=>db.sites[db.active], forecast=null, request=0;function persist(){try{localStorage.setItem(key,JSON.stringify(db))}catch{ $('liveStatus').textContent='Local storage unavailable; export your records before closing.' }}function note(id,t){$(id).append(el('p',t))}function load(){let a=site();if(mode7==='real'){setMode7('learn');$('mode7').value='learn';}window.hiveWeather7(null);$('apName').value=a.name;$('place').value=a.place;$('lat').value=a.lat;$('lon').value=a.lon;$('apiaries').replaceChildren();Object.entries(db.sites).forEach(([k,v])=>{let o=el('option',v.name+' — '+v.place);o.value=k;$('apiaries').append(o)});$('apiaries').value=db.active;history();plants()}function history(){$('journalHistory').replaceChildren();site().records.slice().reverse().forEach(r=>note('journalHistory',`${r.date} · ${r.hive} | Bees ${r.bees||'—'}, brood ${r.brood||'—'}, honey ${r.honey||'—'} frames | Queen: ${r.queen} | ${r.mites!==''&&Number(r.sample)>0?(100*r.mites/r.sample).toFixed(1)+' mites/100 bees':'No mite rate'} | ${r.notes}`));$('plantHistory').replaceChildren();site().plants.forEach(r=>note('plantHistory',r.date+' · '+r.text))}const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];monthNames.forEach((m,i)=>{let o=el('option',m);o.value=i+1;$('bloomMonth').append(o)});$('bloomMonth').value=new Date().getMonth()+1;$('inspectDate').value=new Date().toLocaleDateString('en-CA');const flora=[['Red maple',1,3,'Early pollen and nectar'],['Willow',2,4,'Early pollen and nectar'],['Tulip poplar',4,6,'Major potential nectar flow'],['Blackberry',4,6,'Nectar and pollen'],['White clover',4,9,'Weather-dependent forage'],['Sourwood',6,7,'Potential nectar where trees occur'],['Goldenrod',8,10,'Late-season forage'],['Asters',9,11,'Late pollen and nectar']];function plants(){let a=site(), regional=a.lat>=34&&a.lat<=37&&a.lon>=-81.5&&a.lon<=-77; $('forageNote').textContent=regional?'Estimated NC Piedmont flowering windows; not a survey of plants near your hive.':'Regional calendar not validated for this location. Add your own confirmed observations.';$('plants').replaceChildren();if(!regional)return;let m=+$('bloomMonth').value;flora.forEach(([n,s,e,d],i)=>{let card=el('div','');card.className='panel';card.append(el('strong',n),el('p',`${monthNames[s-1]}–${monthNames[e-1]} · ${m>=s&&m<=e?'Potential bloom':m===s-1?'Approaching bloom':'Outside typical window'} · ${d}`));let a=el('a','View plant photographs and identification');a.href='https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(['Acer rubrum flowers','Salix catkins','Liriodendron tulipifera flower','Rubus blackberry flower','Trifolium repens flower','Oxydendrum arboreum flowers','Solidago flowers','Symphyotrichum flowers'][i]);a.target='_blank';a.rel='noopener noreferrer';card.append(a);$('plants').append(card)})}function coords(){let lat=Number($('lat').value),lon=Number($('lon').value);if(!$('lat').value||!$('lon').value||!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw Error('Enter valid coordinates.');return {lat,lon}}async function json(url){let r=await fetch(url);if(!r.ok)throw Error('Service returned '+r.status);return r.json()}async function weather(){window.honeyBoxWeather=null;let token=++request,a=site();forecast=null;$('weatherHeadline92').textContent='Weather not yet available — refresh forecast below.';window.hiveWeather7(null);$('liveWeather').replaceChildren();$('advice').replaceChildren();$('liveStatus').textContent='Requesting live weather…';try{let q=new URLSearchParams({latitude:a.lat,longitude:a.lon,current:'temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation',daily:'temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max',temperature_unit:'fahrenheit',wind_speed_unit:'mph',precipitation_unit:'inch',timezone:'auto',forecast_days:7});let w=await json('https://api.open-meteo.com/v1/forecast?'+q);if(token!==request)return;forecast=w;window.hiveWeather7(w,a.place);$('liveStatus').textContent='Open-Meteo · '+w.current.time+' local · '+a.place;note('liveWeather',`${w.current.temperature_2m}°F · humidity ${w.current.relative_humidity_2m}% · wind ${w.current.wind_speed_10m} mph`);$('weatherHeadline92').textContent=`${w.current.temperature_2m}°F · ${a.place} · Wind ${w.current.wind_speed_10m} mph · Updated ${w.current.time.replace('T',' ')}`;window.honeyBoxWeather={current:w.current,received:Date.now(),place:a.place};let t=el('table',''),h=el('tr','');['Date','High / low °F','Rain chance','Wind mph'].forEach(v=>h.append(el('th',v)));t.append(h);w.daily.time.forEach((d,i)=>{let r=el('tr','');[d,`${w.daily.temperature_2m_max[i]} / ${w.daily.temperature_2m_min[i]}`,w.daily.precipitation_probability_max[i]+'%',w.daily.wind_speed_10m_max[i]].forEach(v=>r.append(el('td',v)));t.append(r)});$('liveWeather').append(t);recommend(w)}catch(e){if(token!==request)return;$('liveStatus').textContent='Live weather unavailable: '+e.message+'. Check internet access or open in a browser; no weather values invented.';recommend(null)}}function recommend(w){smart8(w);$('flow6').textContent=w? w.daily.time.map((d,i)=>{let high=w.daily.temperature_2m_max[i],rain=w.daily.precipitation_probability_max[i],wind=w.daily.wind_speed_10m_max[i];return d+': '+(high>=60&&high<=95&&rain<40&&wind<15?'Potentially favorable flight':high<50||rain>=70||wind>=25?'Likely restricted flight':'Mixed flight conditions')}).join(' • '):'Refresh live weather to estimate flight conditions.';$('advice').replaceChildren();let m=w?Number(w.daily.time[0].slice(5,7)):new Date().getMonth()+1;let south=site().lat<0;if(south)m=(m+5)%12+1;let seasonal=m<=2||m===12?'Cold season: assess food reserves without unnecessary disturbance.':m<=5?'Spring: monitor brood expansion, stores and swarm preparations.':m<=8?'Summer: monitor water, nectar availability and mites.':'Fall: assess winter stores, queen status and mite pressure.';note('advice',seasonal+' Broad temperate-season guidance; local conditions vary.');if(!w)return;let d=w.daily;if(d.temperature_2m_min.some(x=>x<=32))note('advice','Freeze forecast: assess stores and avoid unnecessary opening.');if(d.temperature_2m_max.some(x=>x>=95))note('advice','Heat forecast: check reliable water and ventilation.');if(d.precipitation_probability_max.filter(x=>x>=70).length>=3)note('advice','Several wet days possible: monitor food reserves.');let good=d.time.filter((x,i)=>d.temperature_2m_max[i]>=60&&d.precipitation_probability_max[i]<40&&d.wind_speed_10m_max[i]<15);note('advice',good.length?'Potential inspection days: '+good.join(', ')+'. Verify hourly conditions and colony needs.':'No favorable day under the prototype screening rules.');} $('lookup').onclick=async()=>{ $('matches').replaceChildren();try{let raw=$('place').value.trim(),parts=raw.split(','),query=parts[0].trim();let r=await json('https://geocoding-api.open-meteo.com/v1/search?'+new URLSearchParams({name:query,count:10,language:'en',format:'json'}));if(!r.results?.length)throw Error('No matches; use coordinates or GPS.');r.results.forEach(v=>{let b=el('button',[v.name,v.admin1,v.country].filter(Boolean).join(', '));b.onclick=()=>{$('lat').value=v.latitude;$('lon').value=v.longitude;$('place').value=b.textContent;$('matches').replaceChildren()};$('matches').append(b)})}catch(e){note('matches',e.message)}};$('gps').onclick=()=>{if(!navigator.geolocation){$('liveStatus').textContent='GPS unavailable; enter coordinates.';return}navigator.geolocation.getCurrentPosition(p=>{$('lat').value=p.coords.latitude;$('lon').value=p.coords.longitude;$('place').value='GPS location';$('liveStatus').textContent='GPS received; save to apply.'},e=>{$('liveStatus').textContent='GPS unavailable: '+e.message+'; use manual entry.'},{timeout:15000})};$('saveAp').onclick=()=>{try{let c=coords(),name=$('apName').value.trim()||'My apiary',place=$('place').value.trim(),old=site();if(name!==old.name){let existing=Object.keys(db.sites).find(k=>db.sites[k].name===name);db.active=existing||String(Date.now());if(!existing)db.sites[db.active]={records:[],plants:[]}}Object.assign(site(),c,{name,place});persist();load();weather()}catch(e){$('liveStatus').textContent=e.message}};$('apiaries').onchange=()=>{db.active=$('apiaries').value;persist();load();weather()};$('bloomMonth').onchange=plants;$('addPlant').onclick=()=>{let t=$('plantObs').value.trim();if(t){site().plants.push({date:new Date().toISOString().slice(0,10),text:t});$('plantObs').value='';persist();history()}};$('mode7').onchange=()=>setMode7($('mode7').value);$('apply7').onclick=()=>{let r=site().records.filter(r=>r.hive.trim()===$('realHive').value.trim()&&['bees','brood','honey'].every(k=>r[k]!==''&&Number.isFinite(Number(r[k])))).sort((a,b)=>b.date.localeCompare(a.date))[0];if(!r){alert('Save an inspection with all three frame counts for this hive first.');return}window.applyInspection7(r,site().place)};
+$('saveInspection').onclick=()=>{let ids=['beeFrames','broodFrames','honeyFrames','miteCount','sampleCount'];if(ids.some(id=>!$(id).checkValidity())||!$('inspectDate').value||!$('realHive').value.trim()){alert('Check date, hive ID and numeric fields.');return}site().records.push({date:$('inspectDate').value,hive:$('realHive').value,bees:$('beeFrames').value,brood:$('broodFrames').value,honey:$('honeyFrames').value,queen:$('queenStatus').value,mites:$('miteCount').value,sample:$('sampleCount').value,notes:$('inspectNotes').value});persist();history();smart8(forecast)};$('exportJournal').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'})),a=el('a','');a.href=u;a.download='honey-box-apiaries.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};function mapUpdate(loadImage=false){let r=+$('radius6').value,a=site();$('radiusLabel6').textContent=r+' miles';$('area6').textContent=Math.round(Math.PI*r*r*640).toLocaleString()+' acres of potential territory';$('sat6').style.display='none';$('sat6').removeAttribute('src');$('mapStatus6').textContent='Imagery not loaded for current selection.';if(!loadImage)return;if(Math.abs(a.lat)>80){$('mapStatus6').textContent='Satellite view unsupported at this latitude.';return}let rad=Math.PI/180,R=6378137,x=R*a.lon*rad,y=R*Math.log(Math.tan(Math.PI/4+a.lat*rad/2)),delta=r*1609.344/Math.cos(a.lat*rad)/.9;let q=new URLSearchParams({bbox:[x-delta,y-delta,x+delta,y+delta].join(','),bboxSR:'3857',imageSR:'3857',size:'700,700',format:'jpg',f:'image'});$('sat6').onload=()=>{$('sat6').style.display='block';$('mapStatus6').textContent='Satellite imagery loaded.'};$('sat6').onerror=()=>{$('mapStatus6').textContent='Imagery unavailable. Check connection or try a browser.'};$('mapStatus6').textContent='Loading imagery…';$('sat6').src='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?'+q} $('radius6').oninput=()=>mapUpdate();$('map6').onclick=()=>mapUpdate(true);$('saveAp').addEventListener('click',()=>mapUpdate());$('apiaries').addEventListener('change',()=>mapUpdate());function smart8(w){const a=site(), today=w?.daily?.time?.[0]||new Date().toLocaleDateString('sv-SE'), m=+today.slice(5,7), select=$('smartHive8'), previous=select.value;select.replaceChildren();let names=[...new Set(a.records.map(r=>r.hive))];if(!names.length)names=['No recorded hive'];names.forEach(n=>{let o=el('option',n);o.value=n;select.append(o)});if(names.includes(previous))select.value=previous;let hive=select.value,r=a.records.filter(x=>x.hive===hive&&x.date<=today).sort((x,y)=>y.date.localeCompare(x.date))[0];$('smartContext8').textContent=a.name+' · '+today+' · '+(w?'Forecast available':'No live forecast')+' · '+(r?'Last inspection '+r.date:'No inspection on record');let tasks=[];let add=(p,t)=>tasks.push([p,t]);if(!r)add(2,'Record a baseline inspection when conditions permit.');else{let age=(Date.parse(today)-Date.parse(r.date))/86400000;if(age>14)add(2,'Last inspection is over 14 days old. Review whether a new inspection is warranted.');if(r.queen==='Suspected queenless')add(1,'Verify queen status and eggs; seek local mentor guidance before intervention.');if(r.mites!==''&&+r.sample>0){let rate=100*+r.mites/+r.sample;add(rate>=3?1:2,'Recorded mite rate: '+rate.toFixed(1)+' per 100 bees. '+(rate>=3?'Elevated screening result; review local seasonal thresholds and approved controls promptly.':'Review seasonal thresholds and resampling interval.'));}else add(2,'No usable mite sample recorded. Plan monitoring when appropriate.');if(r.honey!==''&&+r.honey<=2)add(1,'Few honey frames recorded. Assess actual food weight and colony needs; frame counts alone are insufficient.');}let regional=a.lat>=34&&a.lat<=37&&a.lon>=-81.5&&a.lon<=-77;if(regional)add(3,m<=2||m===12?'Winter: assess stores externally and minimize disturbance.':m<=5?'Spring: monitor brood, space and swarm preparations.':m<=8?'Summer: monitor water, mites and possible nectar gaps.':'Fall: review winter stores and mite management.');else add(3,'Regional seasonal guidance is not validated here. Consult local extension.');let d=w?.daily;if(d){if(d.temperature_2m_min.some(v=>v<=32))add(1,'Freeze possible within seven days: review stores without unnecessary opening.');if(d.temperature_2m_max.some(v=>v>=95))add(1,'Extreme heat possible: check water supply.');if(d.precipitation_probability_max.filter(v=>v>=70).length>=3)add(2,'Several wet days possible: monitor food reserves.');}let target=$('tasks8');target.replaceChildren();tasks.sort((x,y)=>x[0]-y[0]).forEach(([p,t])=>{let item=el('p','');item.append(el('strong',p===1?'Priority: ':p===2?'Review: ':'Seasonal: '),document.createTextNode(t));target.append(item)});let good=d?d.time.filter((v,i)=>d.temperature_2m_max[i]>=60&&d.temperature_2m_max[i]<=90&&d.precipitation_probability_max[i]<40&&d.wind_speed_10m_max[i]<15):[];$('windows8').textContent=d?(good.length?'Potential windows: '+good.join(', ')+'. Verify hourly weather before opening.':'No favorable inspection days under the current seven-day screening rules.'):'Refresh forecast for potential inspection windows.';let bloom=regional?flora.filter(x=>m>=x[1]&&m<=x[2]).map(x=>x[0]):[];$('nectar8').textContent=(regional?(bloom.length?'Potential regional blooms: '+bloom.join(', '):'No listed plants in their typical bloom window'):'No validated regional calendar')+'. '+(d?good.length+' of '+d.time.length+' days pass the conservative flight-weather screen.':'Weather unknown.')+' Bloom and flight suitability do not establish nectar secretion or actual plant presence.';let plans=$('plans8');plans.replaceChildren();(a.plans8||[]).filter(x=>x.hive===hive).forEach(x=>{let row=el('p',x.date+' · '+x.hive+' '),b=el('button','Remove');b.onclick=()=>{a.plans8=a.plans8.filter(y=>y!==x);persist();smart8(forecast)};row.append(b);plans.append(row)});}
+$('smartHive8').onchange=()=>smart8(forecast);$('refresh8').onclick=weather;$('plan8').onclick=()=>{let date=$('planDate8').value,hive=$('smartHive8').value;if(!date||hive==='No recorded hive'){alert('Choose a date and record a hive first.');return}let a=site();a.plans8=a.plans8||[];if(!a.plans8.some(x=>x.date===date&&x.hive===hive))a.plans8.push({date,hive});persist();smart8(forecast)};$('symptom8').onchange=()=>{$('guide8').textContent=({mite:'Varroa and associated viruses are possible. Confirm with a standardized mite sample and local thresholds.',beetle:'Small hive beetle is possible. Inspect for larvae and fermentation; seek local guidance.',moth:'Wax moth damage is possible, especially in weak colonies or stored comb.',brood:'Several brood diseases are possible, including American foulbrood. Do not move or share suspect equipment; contact your state apiary inspector.',chalk:'Chalkbrood is possible. Confirm with a qualified beekeeper or inspector.'})[$('symptom8').value]||'Select an observation for differential guidance, not a diagnosis.'};
+load();recommend(null);mapUpdate();})();</script>
+<script>(()=>{const $=id=>document.getElementById(id),keys=['honeybox-v3','honeybox-live-v05','honeybox-lessons-v09'];const lessons=[['Brood development','How long does a worker typically take from egg to adult?',['16 days','21 days','24 days'],1,'Workers typically develop in 21 days; queens about 16 and drones about 24.'],['Inspection weather','What should you do before opening a hive on a forecast warm day?',['Check hourly wind, rain and colony needs','Open regardless of wind','Assume the queen is laying'],0,'Daily forecasts are screening tools, not guarantees.'],['Varroa','What best establishes a mite infestation rate?',['Seeing no mites','A standardized sample with a known bee count','Counting honey frames'],1,'Use a standardized sampling method and local seasonal thresholds.'],['Forage','A regional calendar lists sourwood in bloom. What does that establish?',['Your bees are collecting sourwood','A guaranteed honey harvest','Potential forage, not confirmed local bloom'],2,'Verify local plants and flowering conditions.'],['Swarming','What can developing queen cells indicate?',['Swarm preparation or queen replacement','Guaranteed disease','No need to inspect'],0,'Interpret queen cells with colony context.'],['Winter','What is a key winter concern?',['Food reserves accessible to the cluster','Maximizing inspections','Adding empty supers'],0,'Avoid unnecessary disturbance and assess reserves appropriately.']];let done=[];try{done=JSON.parse(localStorage.getItem(keys[2]))||[]}catch{}let idx=0;function draw(){let [title,q,opts,correct,why]=lessons[idx],box=$('lesson9');box.replaceChildren();let h=document.createElement('h3');h.textContent=title;let p=document.createElement('p');p.textContent=q;box.append(h,p);let feedback=document.createElement('p');feedback.setAttribute('role','status');opts.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{feedback.textContent=(i===correct?'Correct. ':'Try again. ')+why;if(i===correct&&!done.includes(idx)){done.push(idx);try{localStorage.setItem(keys[2],JSON.stringify(done))}catch{}progress()}};box.append(b)});box.append(feedback);progress()}function progress(){$('progress9').textContent=done.length+' of '+lessons.length+' lessons completed'}$('next9').onclick=()=>{idx=(idx+1)%lessons.length;draw()};draw();function read(k){let v=localStorage.getItem(k);return v===null?null:JSON.parse(v)}$('export9').onclick=()=>{try{let data=Object.fromEntries(keys.map(k=>[k,read(k)]));let url=URL.createObjectURL(new Blob([JSON.stringify({format:'honeybox-backup-1',data},null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='honey-box-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('backupStatus9').textContent='Backup prepared.'}catch(e){$('backupStatus9').textContent=e.message}};function valid(d){if(!d||Object.keys(d).length!==3||!keys.every(k=>Object.hasOwn(d,k)))return false;let [g,a,l]=keys.map(k=>d[k]);return (g===null||(Array.isArray(g.hives)&&g.hives.length>0&&Number.isInteger(g.active)&&g.active>=0&&g.active<g.hives.length&&g.hives.every(h=>h&&Array.isArray(h.brood)&&h.brood.length===21&&Number.isFinite(h.bees)&&Array.isArray(h.log))))&&(a===null||(a.sites&&Object.hasOwn(a.sites,a.active)&&Object.values(a.sites).every(s=>s&&typeof s.name==='string'&&typeof s.place==='string'&&Number.isFinite(s.lat)&&Math.abs(s.lat)<=90&&Number.isFinite(s.lon)&&Math.abs(s.lon)<=180&&Array.isArray(s.records)&&Array.isArray(s.plants))))&&(l===null||(Array.isArray(l)&&new Set(l).size===l.length&&l.every(i=>Number.isInteger(i)&&i>=0&&i<lessons.length)))}$('import9').onchange=async()=>{try{let f=$('import9').files[0];if(!f)return;if(f.size>5000000)throw Error('Backup too large');let b=JSON.parse(await f.text());if(b.format!=='honeybox-backup-1'||!valid(b.data))throw Error('Invalid Honey Box backup');if(!confirm('Replace local saved records with this backup?'))return;let old=keys.map(k=>localStorage.getItem(k));try{keys.forEach(k=>b.data[k]===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(b.data[k])))}catch(e){keys.forEach((k,i)=>old[i]===null?localStorage.removeItem(k):localStorage.setItem(k,old[i]));throw e}location.reload()}catch(e){$('backupStatus9').textContent=e.message}};function summary(){let n=$('tasks8').children.length;$('summary9').textContent=n?n+' management recommendations available below.':'Refresh weather and record inspections to personalize your dashboard.'}new MutationObserver(summary).observe($('tasks8'),{childList:true});summary()})();</script><style>#proStage{height:440px;position:relative;background:#b9cbd0;border-radius:14px;overflow:hidden;touch-action:none}#proStage canvas{width:100%;height:100%;display:block}#proTools{display:flex;flex-wrap:wrap;gap:5px}#proTools button{margin:0}#proStatus{font-size:.9em}</style>
+<script type="module">
+const panel=document.getElementById('scenePanel9'); const host=document.createElement('div');host.innerHTML=`<h3>Inside the Colony · 3D inspection</h3><p>Drag to orbit. Select a frame, lift it and inspect both sides. Illustrative colony, not measured conditions.</p><div id="proStage"></div><p id="proStatus" role="status">Loading WebGL engine…</p><div id="proTools"><button id="pLid">Open / close cover</button><button id="pLift">Lift / return frame</button><button id="pTurn">Turn frame</button><button id="pReset">Reset camera</button><label>Frame <select id="pFrame">${Array.from({length:10},(_,i)=>`<option value="${i}" ${i===4?'selected':''}>${i+1}</option>`).join('')}</select></label><label>Quality <select id="pQuality"><option value="low">Battery saver</option><option value="medium" selected>Balanced</option><option value="high">High</option></select></label><label>Season <select id="pSeason"><option>Auto</option><option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option></select></label><label>Activity <select id="pActivity"><option value="live">Local weather</option><option value="demo">Learning demonstration</option></select></label><label>Observe <select id="pFollow"><option value="none">Whole colony</option><option value="0">Queen · egg laying</option><option value="1">Nurse worker · feeding</option><option value="2">House worker · nectar storage</option></select></label><button id="pMacro">Magnify comb</button><button id="pFull">Full-screen inspection</button><button id="pWeather">Refresh local weather</button><button id="pSuper">Show / hide super</button><button id="pZoomIn">Zoom +</button><button id="pZoomOut">Zoom −</button></div><p id="beeStatus" role="status"></p><div id="macroPanel" hidden><canvas id="macroComb" width="600" height="300" style="width:100%;touch-action:manipulation"></canvas><p id="macroInfo">Tap a cell to learn about its contents.</p><a href="#living16" onclick="if(this.closest('.immersive12'))document.getElementById('pFull').click()">Explore the 21-day worker timeline</a></div><button id="pFallback" class="secondary">Show original inspection view</button>`;legacyPlace(host);function legacyPlace(h){panel.insertBefore(h,document.getElementById('legacy12'))};const $=id=>document.getElementById(id), status=$('proStatus');const legacy=$('legacy12');$('pFallback').onclick=()=>{legacy.hidden=!legacy.hidden;$('pFallback').textContent=legacy.hidden?'Show original inspection view':'Hide original inspection view'};$('pFull').onclick=()=>{host.classList.toggle('immersive12');$('pFull').textContent=host.classList.contains('immersive12')?'Exit full-screen':'Full-screen inspection';document.body.classList.toggle('lock12',host.classList.contains('immersive12'))};$('pWeather').onclick=()=>$('refresh8').click();document.addEventListener('keydown',e=>{if(e.key==='Escape'&&host.classList.contains('immersive12'))$('pFull').click()});
+try{const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');const stage=$('proStage'), scene=new T.Scene(), camera=new T.PerspectiveCamera(42,1,.05,100), renderer=new T.WebGLRenderer({antialias:true});stage.append(renderer.domElement);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.setClearColor(0xb7d4df);scene.add(new T.HemisphereLight(0xfff7df,0x596a42,2));const sun=new T.DirectionalLight(0xffefd1,3);sun.position.set(4,7,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);const mat=(c)=>new T.MeshStandardMaterial({color:c,roughness:.85});const wood=mat(0xb98649), edge=mat(0xe1b77b), metal=mat(0xaeb7ba);metal.metalness=.65;metal.roughness=.42;const ground=mat(0x758b51);function box(parent,w,h,d,x,y,z,m){let o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}box(scene,30,.12,30,0,-.12,0,ground);const hive=new T.Group();scene.add(hive);box(hive,1.9,.12,2.1,0,.22,0,wood);for(let x of [-.65,.65])box(hive,.2,.2,1.8,x,.1,0,wood);for(let x of [-.88,.88])box(hive,.12,.88,1.8,x,.72,0,wood);for(let z of [-.85,.85])box(hive,1.64,.88,.12,0,.72,z,wood);box(hive,1.75,.07,.35,0,.32,1.02,edge);const lid=new T.Group();hive.add(lid);box(lid,1.98,.12,1.98,0,0,0,metal);lid.position.set(0,1.25,0);const superBox=new T.Group();hive.add(superBox);for(let x of [-.88,.88])box(superBox,.12,.46,1.8,x,1.48,0,wood);for(let z of [-.85,.85])box(superBox,1.64,.46,.12,0,1.48,z,wood);for(let i=0;i<10;i++)box(superBox,.12,.055,1.72,-.73+i*.162,1.69,0,edge);superBox.visible=false;const inner=new T.Group();hive.add(inner);box(inner,1.85,.045,1.85,0,0,0,edge);inner.visible=false;for(let x of [-.89,.89])for(let z of [-.86,.86])for(let j=0;j<5;j++)box(hive,.13,.08,.13,x,.36+j*.17,z,j%2?edge:wood);const frames=[];const colors=[0xd6a13e,0xa96b2b,0x93603b,0xece1c3,0x684d2a];function cellKind(x,y,index,side){let n=Math.abs(Math.sin(x*91+y*17+index*8+side*3)*43758.5)%1;let e=((x-.5)/.39)**2+((y-.58)/.34)**2;let limit=Math.max(.08,1-Math.abs(index-4.5)*.18);if(y<.16||e>1.55&&y<.65)return n<.85?'Honey':'Empty';if(e<limit)return n<.76?'Capped brood':n<.87?'Larva':n<.94?'Egg':'Empty';if(e<limit+.32)return n<.65?'Pollen':'Empty';return n<.25?'Honey':'Empty'}function texture(index,side){const c=document.createElement('canvas');c.width=768;c.height=384;const g=c.getContext('2d');g.fillStyle='#d4a55e';g.fillRect(0,0,768,384);for(let r=0;r<38;r++)for(let k=0;k<75;k++){let x=k*10.4+(r%2)*5.2,y=r*10;let kind=cellKind(x/768,y/384,index,side);
+if(index===4&&Math.hypot(x/768-.44,y/384-.5)<.036)kind='Larva';
+if(index===4&&Math.hypot(x/768-.92,y/384-.3)<.044)kind='Honey';let col=({Honey:'#d9bb78','Capped brood':'#a57649',Larva:'#6c4828',Egg:'#694725',Pollen:'#c68b32',Empty:'#684b2d'})[kind];g.beginPath();for(let j=0;j<6;j++){let a=j*Math.PI/3;g.lineTo(x+5.7*Math.sin(a),y+5.7*Math.cos(a))}g.closePath();let relief=g.createRadialGradient(x-1,y-1,.3,x,y,5.6);relief.addColorStop(0,col);relief.addColorStop(.78,col);relief.addColorStop(1,'#59300f');g.fillStyle=relief;g.fill();g.strokeStyle='#e7bd77';g.lineWidth=1;g.stroke();if(kind==='Larva'||kind==='Egg'){g.strokeStyle='#fff2d7';g.beginPath();if(kind==='Egg'){g.moveTo(x,y-1.6);g.lineTo(x+.4,y+1.6)}else g.arc(x,y,2.2,0,4.6);g.stroke()}}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return new T.MeshStandardMaterial({map:t,roughness:.9})}for(let i=0;i<10;i++){let f=new T.Group();f.position.set(-.73+i*.162,.72,0);hive.add(f);box(f,.12,.065,1.72,0,.43,0,edge);box(f,.08,.065,1.5,0,-.38,0,edge);for(let z of [-.72,.72])box(f,.08,.8,.06,0,0,z,edge);let comb=new T.Mesh(new T.BoxGeometry(.045,.74,1.38),[texture(i,0),texture(i,1),edge,edge,edge,edge]);f.add(comb);frames.push(f)}// Original procedural materials and low-poly colony models; no purchased assets.
+const grain=document.createElement('canvas');grain.width=256;grain.height=256;const gc=grain.getContext('2d');gc.fillStyle='#c69a62';gc.fillRect(0,0,256,256);for(let i=0;i<420;i++){let y=Math.random()*256;gc.strokeStyle=`rgba(75,40,15,${Math.random()*.18})`;gc.beginPath();gc.moveTo(0,y);gc.bezierCurveTo(80,y+Math.sin(i)*5,180,y-4,256,y+2);gc.stroke()}const gt=new T.CanvasTexture(grain);gt.colorSpace=T.SRGBColorSpace;wood.map=gt;wood.color.set(0xffffff);edge.map=gt;edge.color.set(0xffe1b5);
+const bodyGeo=new T.SphereGeometry(1,10,7)
+const shell=new T.MeshStandardMaterial({vertexColors:true,roughness:.63})
+const film=new T.MeshStandardMaterial({vertexColors:true,transparent:true,opacity:.49,roughness:.32,depthWrite:false})
+function model15(role){
+ const queen=role===0,drone=role===7,root=new T.Group(),v=(...p)=>new T.Vector3(...p)
+ const ink=0x291c15,fur=0x986030
+ function batch(parts,material=shell){
+ let points=[],normals=[],colors=[],indices=[]
+ function add(p,scale,color,q=null,rough=false){
+ let geom=rough?new T.SphereGeometry(1,4,3):new T.SphereGeometry(1,12,8)
+ geom.scale(...scale);if(q)geom.applyQuaternion(q);geom.translate(...p)
+ let offset=points.length/3,C=new T.Color(color)
+ points.push(...geom.attributes.position.array);normals.push(...geom.attributes.normal.array)
+ for(let i=0;i<geom.attributes.position.count;i++)colors.push(C.r,C.g,C.b)
+ for(let i of geom.index.array)indices.push(i+offset)
+ geom.dispose()
+ }
+ function stick(a,b,w,c){let A=v(...a),B=v(...b),d=B.clone().sub(A)
+ add(A.lerp(B,.5).toArray(),[w,w,d.length()*.58],c,new T.Quaternion().setFromUnitVectors(v(0,0,1),d.normalize()),true)}
+ parts(add,stick)
+ let geo=new T.BufferGeometry()
+ for(let [name,data] of Object.entries({position:points,normal:normals,color:colors}))geo.setAttribute(name,new T.Float32BufferAttribute(data,3))
+ geo.setIndex(indices);return new T.Mesh(geo,material)
+ }
+ root.add(batch((add,line)=>{
+ add([0,0,35],[20,18,15],ink)
+ add([0,0,1],[22,21,24],fur)
+ for(let s of [-1,1]){
+ add([s*(drone?10:15),7,39],[drone?12:7,13,11],0x140f0d)
+ add([s*15,17,43],[2,2,2],0xab9680)
+ line([s*5,8,46],[s*9,13,60],1.6,ink);line([s*9,13,60],[s*24,9,69],1.4,ink)
+ }
+ for(let i=0;i<6;i++){
+ let z=-27-i*(queen?13:9),r=(drone?25:22)*[.81,1,.99,.91,.72,.46][i]
+ add([0,0,z],[r,r*.9,queen?14:11],i>3?ink:queen?0x98451f:drone?0x483326:0xb8742a)
+ add([0,0,z-4],[r*1.02,r*.92,4.8],i<4?0x42251a:0x896437)
+ }
+ for(let i=0;i<68;i++){
+ let a=i*2.4,y=(i+.5)/68,z=Math.sqrt(1-y*y),p=[22*z*Math.cos(a),21*y,1+24*z*Math.sin(a)]
+ line(p,p.map((n,j)=>n*1.17-(j===2?3:0)),.76,[0xf1c980,0x6d4120,0xd69d4b][i%3])
+ }
+ }))
+ for(let group=0;group<2;group++){
+ let legs=batch((add,line)=>{
+ for(let j=-1;j<=1;j++){
+ let s=(j===0?1:-1)*(group?1:-1),a=[s*12,-6,j*13],b=[s*32,-5,j*24],c=[s*39,-20,j*34]
+ line(a,b,3,ink);line(b,c,j===-1?4:2.6,0x56331e);line(c,[s*48,-25,j*43],1.7,ink)
+ }
+ });legs.name='legs'+group;root.add(legs)
+ let s=group?1:-1
+ let wing=new T.Group();wing.position.set(s*13,14,9);wing.name='wing'+group
+ wing.add(batch(add=>{for(let j=0;j<2;j++)add([s*(13+j*8),0,-34+j*10],[12-j*2,1.1,39-j*12],0xd0e1dd,new T.Quaternion().setFromAxisAngle(v(0,1,0),-s*(.34+j*.38)))},film))
+ wing.add(batch((add,line)=>{for(let [x,z,u,w] of [[0,0,17,-34],[17,-34,26,-68],[17,-34,9,-50],[9,-50,17,-62],[0,0,35,-39],[17,-34,30,-29]])line([s*x,1,z],[s*u,1,w],.56,0x75634f)}))
+ root.add(wing)
+ }
+ return root
+}
+const castes=[model15(0),model15(1),model15(7)]
+function bee(queen,drone){
+ let b=castes[queen?0:drone?2:1].clone()
+ b.userData.wings=[0,1].map(i=>b.getObjectByName('wing'+i))
+ b.userData.legs=[0,1].map(i=>b.getObjectByName('legs'+i))
+ scene.add(b);return b
+}
+const insects=Array.from({length:36},(_,i)=>bee(i===0,i===7));insects.forEach((b,i)=>b.scale.setScalar(i===0?.00082:.00074));const plants=new T.Group();scene.add(plants);const stem=mat(0x526e37), blossom=mat(0xe5c55e);for(let i=0;i<48;i++){let a=i*2.399,r=3+(i%9)*.32,x=Math.cos(a)*r,z=Math.sin(a)*r;let h=.15+(i%5)*.06;box(plants,.025,h,.025,x,h/2,z,stem);let f=new T.Mesh(bodyGeo,blossom);f.position.set(x,h,z);f.scale.set(.07,.035,.07);plants.add(f)}
+const trees=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),mat(0xffffff),108)
+const trunk=new T.InstancedMesh(new T.CylinderGeometry(.09,.17,1,6),mat(0x62432a),36)
+const dummy=new T.Object3D()
+for(let i=0;i<36;i++){
+ let a=i*2.4,d=7+3*Math.sin(i*8)**2,x=Math.cos(a)*d,z=Math.sin(a)*d,h=1.5+1.5*Math.cos(a*3)**2
+ dummy.position.set(x,h/2,z);dummy.scale.set(1,h,1);dummy.updateMatrix();trunk.setMatrixAt(i,dummy.matrix)
+ for(let j=0;j<3;j++){dummy.position.set(x+.63*Math.sin(i+j*2),h+.6*j,z+.65*Math.cos(i+j*2));dummy.scale.set(1.25,1.14,1.2);dummy.updateMatrix();trees.setMatrixAt(3*i+j,dummy.matrix)}
+}
+scene.add(trees,trunk)
+function seasonNow(){let v=$('pSeason').value;if(v!=='Auto')return v;let m=$('pActivity').value==='demo'?date().getMonth():new Date().getMonth();return m<2||m===11?'Winter':m<5?'Spring':m<8?'Summer':'Autumn'}
+let currentSeason;function environment(){let v=currentSeason=seasonNow();const sky=v==='Winter'?0xcbd5df:0xb7d4df
+scene.fog=new T.FogExp2(sky,.076)
+let palette=({Winter:[0x7e8072,0x565f54,0x929387],Spring:[0x68873e,0x9cab45,0x587737],Summer:[0x234e2e,0x48652b,0x637d35],Autumn:[0x994127,0xc4772c,0x79652d]})[v]
+for(let j=0;j<108;j++)trees.setColorAt(j,new T.Color(palette[(j*7+Math.floor(j/3))%3]))
+trees.instanceColor.needsUpdate=true
+ground.color.set(({Spring:0x758b51,Summer:0x426d36,Autumn:0x9a814b,Winter:0xc4c8bd})[v]);plants.visible=v!=='Winter';blossom.color.set(v==='Autumn'?0xb78b35:0xe5c55e);renderer.setClearColor(v==='Winter'?0xcbd5df:0xb7d4df)}
+const mc=$('macroComb'),mg=mc.getContext('2d');let cells=[];function macro(){cells=[];mg.fillStyle='#c99a50';mg.fillRect(0,0,600,300);for(let r=0;r<7;r++)for(let k=0;k<14;k++){let x=23+k*41+(r%2)*20,y=23+r*41;if(x>590)continue;let type=cellKind(x/600,y/300,selected,turned?1:0);mg.beginPath();for(let j=0;j<6;j++){let a=j*Math.PI/3;mg.lineTo(x+23*Math.sin(a),y+23*Math.cos(a))}mg.closePath();mg.fillStyle=({Honey:'#e7c579','Capped brood':'#98683e',Larva:'#70502d',Egg:'#70502d',Pollen:'#d88b2b',Empty:'#634522'})[type];mg.fill();mg.strokeStyle='#f1cb83';mg.lineWidth=3;mg.stroke();mg.strokeStyle='#fff4db';mg.lineWidth=4;if(type==='Larva'){mg.beginPath();mg.arc(x,y,9,.2,5);mg.stroke()}if(type==='Egg'){mg.beginPath();mg.moveTo(x,y-5);mg.lineTo(x+2,y+5);mg.stroke()}cells.push({x,y,type})}}
+$('pMacro').onclick=()=>{$('macroPanel').hidden=!$('macroPanel').hidden;macro()};mc.onclick=e=>{let b=mc.getBoundingClientRect(),x=(e.clientX-b.left)*600/b.width,y=(e.clientY-b.top)*300/b.height;let c=cells.reduce((a,b)=>Math.hypot(b.x-x,b.y-y)<Math.hypot(a.x-x,a.y-y)?b:a);$('macroInfo').textContent=c.type+' — '+({Honey:'Stored carbohydrate food; capped when sufficiently ripened.',Pollen:'Protein-rich food used in brood rearing.',Egg:'Worker eggs hatch after about three days.',Larva:'Nurse bees feed larvae before capping around day nine.', 'Capped brood':'Worker pupae develop under the cap; adults emerge around day 21.',Empty:'Available for storage or egg laying after cleaning.'})[c.type]+' Illustrative cell, not a measured hive record.'};
+function walk15(t,i){return Math.min(1,Math.abs((t+i*2)%12-7)/3)}
+let focus=new T.Vector3(0,1,0); let last=0;function animateBees(t){let w=window.honeyBoxWeather,live=$('pActivity').value==='live',fresh=w&&Date.now()-w.received<3600000,c=live&&fresh?w.current:null,season=seasonNow(),temp=c?c.temperature_2m:({Winter:43,Spring:70,Summer:85,Autumn:60})[season],flight=temp>=55&&(!c||c.wind_speed_10m<15&&c.precipitation<.01);let count=({'low':12,medium:24,high:36})[$('pQuality').value];
+for(let i=0;i<insects.length;i++){
+let b=insects[i],a=t*.65+i*2.4,follow=$('pFollow').value;
+b.visible=i<count&&(lifted||opened&&i>0||flight&&i>0)&&!(i===7&&season==='Winter');
+if(!b.visible)continue;
+let flying=!lifted&&flight&&(!opened||i%3===0)
+if(lifted){
+let f=frames[selected],k=[15,20,8,0,1,2,3,4,5,6,7,9,10,11,12,13,14,16,17,18,19,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35][i];
+let phase=(t+i*2)%12,walk=i<3?walk15(t,i):1
+let y=.296-.148*Math.floor(k/8),z=(k%8-3.5)*.166
+
+
+let squeeze=temp<50?.93:1;
+b.position.set(f.position.x+.041,f.position.y+squeeze*y+.009*Math.sin(a)*walk,squeeze*z+.012*Math.cos(a)*walk)
+b.rotation.set(i===1?.42+.06*Math.sin(a):i===2?2.8:i*2.4+.35*Math.cos(a*.6),0,-Math.PI/2,'XYZ')
+if(i<3&&phase>5&&phase<9)b.rotateX((i===0?-1:1)*.24*Math.sin((phase-5)*Math.PI/4))
+}else if(!flying){b.position.set((i%8-3.5)*.162,1.208,(Math.floor(i/8)-2)*.26+.045*Math.sin(a));b.rotation.set(0,Math.cos(a)*.3,0)}
+else{b.position.set(1.15*Math.sin(a),.6+.25*Math.sin(1.8*a+i),1.67+.42*Math.cos(a));b.rotation.set(0,Math.atan2(1.15*Math.cos(a),-.42*Math.sin(a)),0)}
+b.userData.wings.forEach((wing,j)=>wing.rotation.z=(j===0?-1:1)*(flying?Math.sin(t*65)*.7:.08))
+let pace=flying?0:i<3&&lifted?walk15(t,i):1
+b.userData.legs.forEach((leg,j)=>leg.rotation.y=(j?-1:1)*Math.sin(t*12+i)*.16*pace)
+b.userData.wings.forEach((wing,j)=>wing.rotation.y=(j?-1:1)*(flying?.89:.06+.04*Math.sin(a)))
+}if(t-last>1){if(season!==currentSeason)environment();last=t;$('beeStatus').textContent=(c?'Local weather: '+temp+'°F · '+c.wind_speed_10m+' mph · '+w.place:live?'No fresh weather; seasonal illustration':'Learning demonstration')+' · '+(flight?'Potential flight activity':'Reduced flight; colony may cluster in cold conditions')+' · Queen and workers are illustrative, not tracked individuals.'}}
+// A single indexed mesh for the wax relief of the exposed frame.
+let reliefKey='',waxMesh
+const rimMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.87,side:T.DoubleSide})
+function waxRelief(){
+ let key=lifted?[selected,turned,$('pQuality').value].join('-'):''
+ if(key===reliefKey)return
+ reliefKey=key
+ if(waxMesh){waxMesh.removeFromParent();waxMesh.geometry.dispose();waxMesh=null}
+ if(!key||$('pQuality').value==='low')return
+ const sign=turned?-1:1,pos=[],rgb=[],indices=[],color=new T.Color()
+ function vertex(x,y,h,tone){
+ pos.push(sign*(.0225+h),.74*(.5-y/384),sign*1.38*(.5-x/768))
+ color.set(tone);rgb.push(color.r,color.g,color.b)
+ }
+ for(let row=1;row<38;row++)for(let col=1;col<73;col++){
+ let x=col*10.4+row%2*5.2,y=row*10,kind=cellKind(x/768,y/384,selected,+turned)
+ let cap=kind==='Honey'||kind==='Capped brood',start=pos.length/3
+ for(let k=0;k<6;k++){
+ let angle=k*Math.PI/3,dx=Math.sin(angle),dy=Math.cos(angle),h=.0035+.00055*Math.sin(x+y+k)
+ vertex(x+5.94*dx,y+6.48*dy,h,0xeab863)
+ vertex(x+5.22*dx,y+5.65*dy,h+.00036,0xffd993)
+ vertex(x+4.68*dx,y+5.15*dy,.00001,cap?0xbb7e42:0x7e461a)
+ }
+ for(let k=0;k<6;k++)for(let band=0;band<2;band++){
+ let a=start+k*3+band,b=start+((k+1)%6)*3+band
+ indices.push(a,b,a+1,b,b+1,a+1)
+ }
+ }
+ let geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+ geo.setIndex(indices);geo.computeVertexNormals();waxMesh=new T.Mesh(geo,rimMat)
+ frames[selected].add(waxMesh)
+}
+let opened=false,lifted=false,turned=false,selected=4,az=.8,el=.45,dist=4.5;function resetFollow(){$("pFollow").value="none";az=.8;el=.45;dist=4.5}function apply(){waxRelief();if(!lifted&&$('pFollow').value!=='none')resetFollow();if(opened)superBox.visible=false;inner.visible=!opened;inner.position.y=superBox.visible?1.74:1.19;lid.position.set(opened?2.3:0,opened?.15:superBox.visible?1.82:1.25,0);lid.rotation.z=opened?-.35:0;frames.forEach((f,i)=>{f.position.y=lifted&&i===selected?2.0:.72;f.rotation.y=lifted&&i===selected?(turned?Math.PI:0):0});if(!$('macroPanel').hidden)macro();status.textContent=lifted?'Inspecting frame '+(selected+1)+' · side '+(turned?'B':'A'):opened?'Cover removed · select a frame':'Cover closed · drag to orbit'}$('pSuper').onclick=()=>{if(opened){opened=false;lifted=false}superBox.visible=!superBox.visible;apply()};$('pZoomIn').onclick=()=>dist=Math.max(2.5,dist-.5);$('pZoomOut').onclick=()=>dist=Math.min(8,dist+.5);$('pLid').onclick=()=>{opened=!opened;if(!opened)lifted=false;apply()};$('pLift').onclick=()=>{lifted=!lifted;if(lifted){opened=true;az=Math.PI/2;el=.18}else resetFollow();apply()};$('pTurn').onclick=()=>{if(lifted){turned=!turned;az=Math.PI/2;apply()}};$('pFrame').onchange=e=>{selected=+e.target.value;turned=false;apply()};$('pFollow').onchange=()=>{if($('pFollow').value!=='none'){opened=true;lifted=true;selected=4;$('pFrame').value='4';apply();dist=2.5;az=Math.PI/2;el=.18}else{dist=4.5}};$('pReset').onclick=()=>{$('pFollow').value='none';az=.8;el=.45;dist=4.5};$('pSeason').onchange=environment;environment();let drag=null;stage.onpointerdown=e=>{drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)};stage.onpointermove=e=>{if(drag){az-=(e.clientX-drag[0])*.008;el=Math.max(.12,Math.min(1.35,el+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY]}};stage.onpointerup=stage.onpointercancel=()=>drag=null;stage.onwheel=e=>{e.preventDefault();dist=Math.max(2.5,Math.min(8,dist+e.deltaY*.005))};function resize(){let q=$('pQuality').value;renderer.setPixelRatio(Math.min(devicePixelRatio,q==='high'?2:q==='medium'?1.4:1));renderer.shadowMap.enabled=q!=='low';renderer.setSize(stage.clientWidth,stage.clientHeight);camera.aspect=stage.clientWidth/stage.clientHeight;camera.updateProjectionMatrix()}$('pQuality').onchange=()=>{resize();waxRelief()};new ResizeObserver(resize).observe(stage);resize();apply();legacy.hidden=true;let visible=true;new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(stage);renderer.setAnimationLoop((ms)=>{if(!visible||document.hidden||ms-(stage.prev||0)<($("pQuality").value==="low"?48:31))return;stage.prev=ms;animateBees(ms/1000);camera.position.set(dist*Math.cos(el)*Math.sin(az),1+dist*Math.sin(el),dist*Math.cos(el)*Math.cos(az));let choice=$('pFollow').value;if(choice!=='none'&&lifted){let b=insects[+choice];focus.copy(b.position);let range=dist*.205;camera.position.set(focus.x+Math.cos(el)*Math.sin(az)*range,focus.y+Math.sin(el)*range,focus.z+Math.cos(el)*Math.cos(az)*range);camera.lookAt(focus);status.textContent=['Queen: checks cells and positions abdomen for egg laying','Nurse worker: visits brood cells to feed larvae','House worker: visits storage cells to deposit nectar'][+choice]+' · staged behavior demonstration';}else{camera.lookAt(lifted?frames[selected].position.x:0,lifted?1.55:1,0)}renderer.render(scene,camera)});renderer.domElement.addEventListener('webglcontextlost',()=>{legacy.hidden=false;status.textContent='Graphics context lost. Use original view below.'});}catch(e){legacy.hidden=false;status.textContent='WebGL unavailable or engine could not load. Use the original view below.';console.warn(e)}
+</script><style>@media(max-width:600px){nav{position:static!important}#proTools label{font-size:.9em}#proTools button{min-height:44px}#proStage{height: min(65vh,480px)}} </style></html>
